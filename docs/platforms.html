@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix Lab · Hardware replication</title>
+<meta name="description" content="Compare the same 192 Qwen lookup prompts on Apple silicon and Linux x64 and Arm runners. Inspect timing ratios, cache checks and differing tokens.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="platforms.css">
+<script defer src="platforms-data.js"></script>
+<script defer src="platforms.js"></script>
+</head>
+<body>
+<header>
+  <a class="identity" href="index.html"><img width="36" height="36" src="mark.svg" alt="">Prefix Lab</a>
+  <nav><a href="index.html">Prefill</a><a href="generation.html">Generation</a><a id="jump" href="#answers">Outputs ↓</a></nav>
+  <a class="repo" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark">GitHub ↗</a>
+</header>
+<main>
+  <noscript><a href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/tree/main/results">Read the tables without JavaScript</a></noscript>
+  <section id="speed">
+    <div class="overline"><i></i>CPU comparison <span>/</span> Qwen2.5 · 0.5B</div>
+    <h1>Is reuse <em>still faster?</em></h1>
+    <p class="lead">Three environments run the same parcel lookups. Compare the time saved by reusing the list, including the cost of writing four answers.</p>
+    <div class="panel">
+      <div class="filters find">
+        <label>Format<select id="model"><option value="q4">Q4_K_M</option><option value="q8">Q8_0</option></select></label>
+        <label>Prompts<select id="language"><option value="en">English</option><option value="uz">Uzbek</option></select></label>
+        <label>Rows<select id="size"><option value="4">4</option><option value="28" selected>28</option></select></label>
+        <label>Comparison<select id="comparison">
+          <option value="whole">Whole first vs. reread</option>
+          <option value="split_first">Whole first vs. split first</option>
+          <option value="split">Split first vs. split each time</option>
+        </select></label>
+        <button id="export">Save CSV ↓</button>
+      </div>
+      <div id="plot" aria-live="polite"></div>
+      <div class="key"><span>One list</span><span>Median</span><span>Equal time</span><small>Above 1× favors the first method</small></div>
+    </div>
+    <p class="explain" id="explain"></p>
+    <p class="run-note" id="hardware"></p>
+    <details id="phase-detail"><summary>Compare the first read with later cache hits</summary>
+      <p class="explain">The two reuse methods differ in how they build the cache. Times below are per request for the selected format, language and size. Each row summarizes 12 first requests and 36 later hits.</p>
+      <div class="scroll"><table id="phases"><thead><tr><th>Environment</th><th>First read</th><th>Prefill, first</th><th>Prefill, hit</th><th>Total, first</th><th>Total, hit</th></tr></thead><tbody></tbody></table></div>
+    </details>
+    <details id="inspect"><summary>Inspect all 36 pairs and identical-output results</summary>
+      <div id="subset"></div>
+      <div class="scroll"><table id="lists"><thead><tr><th>Environment</th><th>List</th><th id="test-label">Tested</th><th id="base-label">Baseline</th><th>Speedup</th><th>Same output IDs</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+  <section id="answers">
+    <div class="overline">02 / Output portability</div>
+    <h2>Where do tokens <em>diverge?</em></h2>
+    <p class="lead">Compare each Linux run with the Apple M5 on all 192 prompts for the same format and execution path.</p>
+    <div class="find">
+      <label>Format<select id="output-model"><option value="q4">Q4_K_M</option><option value="q8">Q8_0</option></select></label>
+      <label>Execution<select id="path"><option value="whole">Whole</option><option value="split">Split</option><option value="reuse">Split first</option><option value="whole_first">Whole first</option></select></label>
+      <label>Compared with Apple<select id="host"><option value="x64">Linux x64</option><option value="arm">Linux Arm64</option></select></label>
+    </div>
+    <p id="output-hardware" class="run-note"></p>
+    <div id="totals" aria-live="polite"></div>
+    <div id="example">
+      <div class="switch"><h3 id="case-title"></h3><div><button id="prev" aria-label="Previous difference">←</button> <span id="position"></span> <button id="next" aria-label="Next difference">→</button></div></div>
+      <p id="caption"></p>
+      <div id="sequences"></div>
+      <a class="more" id="detail" href="generation.html">See the original prompt and timing ↗</a>
+    </div>
+    <p class="explain" id="score"></p>
+  </section>
+  <section id="method">
+    <div class="overline">03 / Internal control</div>
+    <h2>Keep the <em>split fixed.</em></h2>
+    <p class="lead">On each machine, does reusing the list give the same token sequence as recomputing both parts?</p>
+    <div id="cache"></div>
+    <p class="explain">Each format has 48 first requests and 144 cache hits. Only hits count here. Equality covers the selected tokens through the stop or eight-step limit. The machines can differ in hardware, operating system, compiler and load.</p>
+    <a class="more" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/blob/main/REPLICATION.md">Read the protocol and limitations ↗</a>
+  </section>
+</main>
+<footer><span>Prefix Lab &nbsp; / &nbsp; Hardware replication</span><a href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/tree/main/data/linux">Linux traces ↗</a></footer>
+</body>
+</html>

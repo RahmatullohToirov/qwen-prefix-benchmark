@@ -25,21 +25,7 @@ jobs:
       - name: Test protocol, measurements and scoring
         run: python -m unittest discover -s tests -v
       - name: Verify offline reproduction
-        run: |
-          mkdir -p reproduced
-          python -m prefixlab.design > reproduced/manifests.jsonl
-          cmp data/manifests.jsonl reproduced/manifests.jsonl
-          python -m prefixlab.report
-          python -m prefixlab.checks
-          python -m prefixlab.receipts > reproduced/receipts.jsonl
-          cmp data/receipts.jsonl reproduced/receipts.jsonl
-          python -m prefixlab.generation
-          python -m prefixlab.templates
-          diff -ru results reproduced/results
-          cmp docs/data.js reproduced/docs/data.js
-          cmp docs/checks.js reproduced/docs/checks.js
-          cmp docs/generation-data.js reproduced/docs/generation-data.js
-          cmp docs/crossed-data.js reproduced/docs/crossed-data.js
+        run: python -m prefixlab.verify
       - name: Check code style
         if: matrix.python == '3.11'
         run: |

@@ -9,3 +9,4 @@ docs/checks.js linguist-generated=true
 docs/fonts/** linguist-vendored=true
 docs/generation-data.js linguist-generated=true
 docs/crossed-data.js linguist-generated=true
+docs/platforms-data.js linguist-generated=true

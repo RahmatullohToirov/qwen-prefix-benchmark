@@ -72,7 +72,7 @@ Each entry is out of 96. Exact scoring requires the precise code followed by a s
 
 [Template totals](results/templates.tsv) · [Per-answer evidence](results/template-answers.tsv)
 
-The templates have different wording as well as language. For instance, the English instruction explicitly mentions the parcel number. Matching token budgets removes a length difference, while other differences remain. These figures characterize these strings and this model. An independent translation review, multiple paraphrases and a second CPU would be useful next tests.
+The templates have different wording as well as language. For instance, the English instruction explicitly mentions the parcel number. Matching token budgets removes a length difference, while other differences remain. These figures characterize these strings and this model. The [hardware replication](REPLICATION.md) repeats the four paths on two Linux environments. Translation review and multiple paraphrases remain useful next tests.
 
 ## Reproduce this study
 

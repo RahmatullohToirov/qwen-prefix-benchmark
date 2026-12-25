@@ -33,6 +33,12 @@ A `values` entry stores `ready_ns` at the end of prefill, selected token `ids` a
 
 The answer tables store `output_json` as a JSON string in a quoted TSV field. Parse with Python’s `csv.DictReader` using a tab delimiter and apply `json.loads` to that column. `limit` takes precedence over other labels. Among stopped answers, `exact` means byte-for-byte target text, `other_row` is a different listed code, `unknown_code` matches the pattern but is absent from the list, and `format` covers all other text. A stop counts toward the budget. For mixed-language combinations, `NA` in the replay columns means that the original run has no equivalent template pair.
 
+## Linux replication
+
+The [replication workflow](../.github/workflows/replication.yml) reruns only the generation panel with the eight-selection limit. [data/linux](linux/) contains one JSON package per runner label and model. Each `trace` follows the same schema as the original generation files. `provenance` includes the baseline SHA-256, CPU model or part and reported features, available logical CPUs, Linux version, Python compiler descriptor, CMake options, package versions, runner image, source revision, workflow run ID and attempt. The CPU string comes from the guest operating system. It need not identify the underlying physical processor.
+
+The [host table](../results/platform-hosts.tsv) gives package digests and source information. Use [the replication guide](../REPLICATION.md) to compare your own file. The additional traces use exactly the same 192 prompts, 48 targets and 12 underlying lists as the generation panel. More runs increase the number of machine comparisons without adding unique questions.
+
 ## Use and rights
 
 The original collection, measurements and code use the [MIT license](../LICENSE). Weight files are excluded. The [Qwen2.5-0.5B-Instruct GGUF model card](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) provides the upstream files and license information. [Cite Prefix Lab](../CITATION.cff) for this workload and cite the model separately.

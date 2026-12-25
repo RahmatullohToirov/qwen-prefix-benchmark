@@ -1,0 +1,7 @@
+platform	model	left	right	requests	n	first_id_changes	sequence_changes	gained	lost
+apple	q4	split	reuse	later	144	0	0	0	0
+apple	q8	split	reuse	later	144	0	0	0	0
+x64	q4	split	reuse	later	144	0	0	0	0
+x64	q8	split	reuse	later	144	0	0	0	0
+arm	q4	split	reuse	later	144	0	0	0	0
+arm	q8	split	reuse	later	144	0	0	0	0

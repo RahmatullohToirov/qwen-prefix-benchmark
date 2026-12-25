@@ -148,6 +148,81 @@ def generation_check(page):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
 
 
+def platforms_check(page):
+    at = page.locator
+    at("a.platform-link").click()
+    at("#plot .series").first.wait_for()
+    assert at("#plot .series").count() == 3
+    assert "Xeon" in at("#hardware").inner_text()
+    assert at("#plot .dot").count() == 36
+    assert at("#plot .series strong").first.inner_text() == "2.09×"
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    at("#model").select_option("q8")
+    at("#language").select_option("uz")
+    at("#size").select_option("4")
+    at("#comparison").select_option("split_first")
+    at("#phase-detail summary").click()
+    assert at("#phases tbody tr").count() == 6
+    assert at("#phases tbody tr").first.locator("td").count() == 6
+    at("#inspect summary").click()
+    assert at("#lists tbody tr").count() == 36
+    assert at("#subset p").count() == 3
+    assert "1.10×" in at("#plot .series").first.inner_text()
+    assert "EPYC" in at("#hardware").inner_text()
+    with page.expect_download() as info:
+        at("#export").click()
+    with info.value.path().open() as f:
+        selected = list(csv.DictReader(f))
+    with (ROOT / "results/platform-sessions.tsv").open() as f:
+        table = list(csv.DictReader(f, delimiter="\t"))
+    wanted = [
+        r
+        for r in table
+        if (r["model"], r["language"], r["rows"], r["comparison"])
+        == ("q8", "uz", "4", "split_first")
+    ]
+    assert len(selected) == len(wanted) == 36
+    for row, ref in zip(selected, wanted, strict=True):
+        assert float(row.pop("ratio")) == float(ref.pop("ratio"))
+        assert row == ref
+    at("#jump").click()
+    assert at("#output-model").input_value() == "q8"
+    assert at("#cache div").count() == 3
+    with (ROOT / "results/platform-tokens.tsv").open() as f:
+        summaries = list(csv.DictReader(f, delimiter="\t"))
+    for s in summaries:
+        at("#host").select_option(s["platform"])
+        at("#output-model").select_option(s["model"])
+        at("#path").select_option(s["method"])
+        assert at("#totals strong").all_text_contents() == [
+            s["same"],
+            s["first"],
+            s["later"],
+        ]
+        assert at("#example").is_visible() == (s["same"] != "192")
+    interesting = next((s for s in summaries if int(s["same"]) < 191), None)
+    if interesting:
+        at("#host").select_option(interesting["platform"])
+        at("#output-model").select_option(interesting["model"])
+        at("#path").select_option(interesting["method"])
+        first = at("#case-title").inner_text()
+        at("#next").click()
+        assert at("#case-title").inner_text() != first or at(
+            "#position"
+        ).inner_text().startswith("2 /")
+        assert at("#sequences .hot").count() == 2
+        deep_link = page.url
+        page.reload()
+        assert page.url == deep_link
+        assert at("#position").inner_text().startswith("2 /")
+        at("#prev").click()
+        assert at("#case-title").inner_text() == first
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        at("#detail").click()
+        at("#outputs .gen-answer").first.wait_for()
+        assert first.split(" · ")[0].split()[-1] in at("#ask").inner_text()
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default=(ROOT / "docs/index.html").as_uri())
@@ -159,6 +234,7 @@ if __name__ == "__main__":
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             check(page, args.url, width)
             generation_check(page)
+            platforms_check(page)
             assert not errors, errors
             page.close()
             print(f"Passed at {width}px")

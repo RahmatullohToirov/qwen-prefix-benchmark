@@ -6,6 +6,20 @@
 
 Qwen2.5-0.5B-Instruct modelining Q4_K_M va Q8_0 variantlariga joʻnatmalar roʻyxati va toʻrtta savol berildi. Har bir joʻnatma A, B, C yoki D qutilaridan birida. Oʻzbekcha va inglizcha matnlarda joʻnatma raqamlari, qutilar va satrlar tartibi bir xil.
 
+## Keshdan foydalanish boshqa qurilmalarda ham foyda beradimi?
+
+[Uchta muhitdagi natijalarni solishtiring](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html). Birinchi soʻrovni yaxlit qayta ishlash va keyingi uchta savolda roʻyxatni keshdan olish barcha 288 ta taqqoslashda roʻyxatni har safar qayta oʻqishdan tezroq boʻldi. Keshni yaratishda esa qaysi usul tezroq ekani muhitga qarab oʻzgardi.
+
+| Muhit | Birinchi soʻrovni yaxlit hisoblash tezroq boʻlgan holatlar | Qayta hisoblash bilan bir xil chiqqan kesh javoblari |
+| --- | ---: | ---: |
+| Apple M5 | 91/96 | 288/288 |
+| Linux x64 | 79/96 | 288/288 |
+| Linux Arm64 | 17/96 | 288/288 |
+
+Birinchi ustunda yaxlit va ikki qismga boʻlingan dastlabki soʻrov taqqoslanadi. Ikkinchi ustunda ikkala usulda ham matn bir joydan ajratiladi, soʻng keshdagi natija boshidan hisoblash bilan solishtiriladi.
+
+Bir xil format, matn va usulda Linux bilan Apple oʻrtasidagi 3 072 ta taqqoslashning 259 tasida javob tokenlari farq qildi. Shulardan 175 tasida birinchi token bir xil edi. [459-joʻnatma misoli](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q4/en/28/whole/whole/x64/1/answers) · [Tajriba usuli va cheklovlar](REPLICATION.md)
+
 ## Model toʻliq kodni yozsa, natija qanday oʻzgaradi?
 
 [Yangi tajribada](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) 12 ta yangi roʻyxat, 336 ta joʻnatma va 192 ta soʻrov ishlatildi. Oʻzbekcha va inglizcha matnlardagi tokenlar soni tenglashtirildi. Model bu safar `D-844` kabi toʻliq kodni yozishi kerak.
@@ -51,17 +65,13 @@ Natijalarni tekshirish uchun Python 3.11 yoki 3.13 yetarli. Modelni yuklab olish
 
 ```sh
 python3 -m unittest discover -s tests
-python3 -m prefixlab.report
-python3 -m prefixlab.checks
-python3 -m prefixlab.generation
-python3 -m prefixlab.templates
-diff -ru results reproduced/results
+python3 -m prefixlab.verify
 ```
 
 `docs/index.html` faylini brauzerda ochib savollar, model olgan matn va harflarning ballarini koʻrish mumkin. Oʻz kompyuteringizda yangi oʻlchovlar olish uchun [yoʻriqnomaga](METHODS.md#run-inference) qarang.
 
 ## Cheklovlar
 
-Oʻlchovlar bitta Apple M5 kompyuterida protsessorning toʻrtta hisoblash oqimida olingan. Birinchi sinovda toʻrtta sunʼiy roʻyxat va 16 ta asosiy joʻnatma bor. 96 ta savol bir-biridan mustaqil emas. Oʻzbekcha matnlarda tokenlar koʻproq. Birinchi tajribada vaqt birinchi token ballari tayyor boʻlguncha, yangi tajribada esa javob tugaguncha yoki tokenlar chegarasiga yetguncha oʻlchandi. Ushbu tajriba asosida modelning til bilish darajasi yoki barcha qurilmalardagi tezligi haqida umumiy xulosa chiqarib boʻlmaydi.
+Dastlabki oʻlchovlar Apple M5 kompyuterida protsessorning toʻrtta hisoblash oqimida olingan. Toʻliq javob yaratish tajribasi Linux tizimlarida ham takrorlandi. Har bir Linux sinovi alohida virtual mashinada oʻtkazilgani uchun tezlikni bitta sinov doirasida taqqoslash kerak. Birinchi sinovda toʻrtta sunʼiy roʻyxat va 16 ta asosiy joʻnatma bor. 96 ta savol bir-biridan mustaqil emas. Oʻzbekcha matnlarda tokenlar koʻproq. Birinchi tajribada vaqt birinchi token ballari tayyor boʻlguncha, yangi tajribada esa javob tugaguncha yoki tokenlar chegarasiga yetguncha oʻlchandi. Ushbu tajriba asosida modelning til bilish darajasi yoki barcha qurilmalardagi tezligi haqida umumiy xulosa chiqarib boʻlmaydi.
 
 [Hissa qoʻshish](CONTRIBUTING.md) · [Iqtibos](CITATION.cff) · [MIT litsenziyasi](LICENSE)
