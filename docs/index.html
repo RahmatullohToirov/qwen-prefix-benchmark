@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix Lab · Qwen CPU benchmark</title>
+<meta name="description" content="Measure the cost of a repeated prompt. Compare two Qwen quantizations, three execution strategies and matched English and Uzbek questions.">
+<meta property="og:title" content="Prefix Lab · How much time does reuse save?">
+<meta property="og:image" content="https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/preview.png">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="checks.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header>
+  <a class="identity" href="./"><img width="36" height="36" src="mark.svg" alt="">Prefix Lab</a>
+  <nav><a href="#time">Timing</a><a href="#answers">Answers</a><a href="#study">Method</a></nav>
+  <a class="repo" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark">GitHub ↗</a>
+</header>
+<main>
+  <noscript>Read the <a href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/tree/main/results">tabulated measurements</a> without JavaScript.</noscript>
+  <section id="time">
+    <div class="overline"><i></i>Qwen2.5 · 0.5B Instruct <span>/</span> CPU inference</div>
+    <h1>Read once, <em>ask again.</em></h1>
+    <p class="lead">Four questions share a parcel list. How much time does the model save if it keeps the list in memory?</p>
+    <div class="experiment">
+      <form id="controls">
+        <div class="overline">01 / Workload</div>
+        <fieldset><legend>Weight format</legend>
+          <div class="choice"><label><input type="radio" name="model" value="q4" checked><span>Q4_K_M</span></label><label><input type="radio" name="model" value="q8"><span>Q8_0</span></label></div>
+        </fieldset>
+        <fieldset><legend>Prompt language</legend>
+          <div class="choice"><label><input type="radio" name="lang" value="en"><span>English</span></label><label><input type="radio" name="lang" value="uz" checked><span>Uzbek</span></label></div>
+        </fieldset>
+        <fieldset><legend>Rows in the list</legend>
+          <div class="choice"><label><input type="radio" name="size" value="4"><span>4</span></label><label><input type="radio" name="size" value="12"><span>12</span></label><label><input type="radio" name="size" value="28" checked><span>28</span></label></div>
+        </fieldset>
+        <div class="cost" id="workload"></div>
+      </form>
+      <section class="plot" aria-label="Measured session times">
+        <div class="plot-head">
+          <div><div class="overline">02 / Session speedup</div>
+            <div class="factor" id="ratio" aria-live="polite"></div></div>
+          <div class="steps">
+            <div class="legend">Questions asked</div>
+            <div id="depth" role="group" aria-label="Questions asked">
+              <button>1</button><button>2</button><button>3</button><button>4</button>
+            </div>
+          </div>
+        </div>
+        <div id="bars" aria-live="polite"></div>
+        <div class="footline"><span id="savings"></span><span id="omit"></span></div>
+      </section>
+    </div>
+    <p class="explain">Bars show median elapsed time including the first read. Speedup pairs whole ÷ reuse times. Below 1×, reuse is slower. The range omits one list at a time. <a href="#study">How it works ↓</a></p>
+    <details id="measurements">
+      <summary>Compare all four lists and download timings</summary>
+      <p id="repeat" class="explain"></p>
+      <div id="table"></div>
+      <button class="save" id="export">Download selected timings ↓</button>
+    </details>
+  </section>
+  <section id="answers">
+    <div class="overline">03 / Output audit</div>
+    <h2>Same question. <em>Same answer?</em></h2>
+    <p id="switches"></p>
+    <div class="inspect">
+      <div class="look">
+        <div class="find">
+          <label>List<select id="roster"><option value="1">01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option></select></label>
+          <label>Question<select id="query"><option value="0">01</option><option value="1">02</option><option value="2">03</option><option value="3">04</option></select></label>
+          <button id="different">Next disagreement →</button>
+        </div>
+        <h3 id="question"></h3>
+        <p id="answer"></p>
+        <details id="prompt-wrap"><summary>Read the exact model input</summary><pre id="prompt"></pre></details>
+      </div>
+      <div class="logits">
+        <div class="find"><label>Execution<select id="strategy"><option value="whole">Whole prompt</option><option value="split">Split, recompute</option><option value="reuse">Split, reuse</option></select></label>
+        <label>Trial<select id="trial"><option value="0">01</option><option value="1">02</option><option value="2">03</option></select></label></div>
+        <div id="choices" aria-live="polite"></div>
+        <p id="top-token"></p>
+        <p>Higher logits indicate a stronger preference among A–D. The highlighted score marks the chosen bin. These scores come from the first token.</p>
+      </div>
+    </div>
+    <div class="follow">
+      <div>
+        <h3>Move the split point</h3>
+        <p class="explain">For the question above, compare the first trial with three follow-up runs. Each moves 1, 8 or 32 tokens from the end of the list into the question and recomputes both parts. The complete input stays identical.</p>
+        <button id="flip">Find a split that changes the answer →</button>
+      </div>
+      <div>
+        <table id="cuts" aria-label="Chosen bins by split point">
+          <thead><tr><th>Model</th><th>Whole</th><th>Split</th><th>−1</th><th>−8</th><th>−32</th></tr></thead>
+          <tbody aria-live="polite"></tbody>
+        </table>
+        <p class="explain" id="change"></p>
+      </div>
+    </div>
+  </section>
+  <section id="study">
+    <div class="overline">04 / Method</div>
+    <h2>Where the time <em>goes.</em></h2>
+    <div class="method">
+      <article><b>01</b><h3>Whole prompt</h3><p>Read the full parcel list and one question together. Start from scratch on each request.</p></article>
+      <article><b>02</b><h3>Split, recompute</h3><p>Read the list first, then the question. Repeat both steps each time. This isolates the cost of splitting the prompt.</p></article>
+      <article><b>03</b><h3>Split, reuse</h3><p>Keep the list’s attention keys and values. Replace the previous question with the new one. The first request pays the full setup cost.</p></article>
+    </div>
+    <p><span id="host"></span> Each point uses four lists and three trials. Medians of paired ratios can differ from the ratio of the bars. The timer stops when logits are available. Loading weights, tokenization and text generation are excluded.</p>
+    <a class="more" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/blob/main/METHODS.md">Protocol, raw data and limitations ↗</a>
+  </section>
+</main>
+<footer><span>Prefix Lab &nbsp; / &nbsp; English × Uzbek</span><a href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/tree/main/data">Recorded data ↗</a></footer>
+</body>
+</html>

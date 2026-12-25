@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+data/**/*.json linguist-generated=true
+data/*.jsonl linguist-generated=true
+results/* linguist-generated=true
+docs/data.js linguist-generated=true
+docs/checks.js linguist-generated=true
+docs/fonts/** linguist-vendored=true

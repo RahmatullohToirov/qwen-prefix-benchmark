@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.gguf
+.venv/
+.ruff_cache/
+.DS_Store
+.models/
+.cache/
+.work/
+reproduced/
+*.sqlite*
+fresh/

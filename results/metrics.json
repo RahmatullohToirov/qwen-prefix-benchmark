@@ -1,0 +1,130 @@
+{
+  "q4": {
+    "file_mib": 468.64,
+    "scores": {
+      "whole": {
+        "correct": 47,
+        "english": 30,
+        "uzbek": 17,
+        "top_correct": 30,
+        "unstable": 0,
+        "ties": 0
+      },
+      "split": {
+        "correct": 47,
+        "english": 31,
+        "uzbek": 16,
+        "top_correct": 31,
+        "unstable": 0,
+        "ties": 0
+      },
+      "reuse": {
+        "correct": 47,
+        "english": 31,
+        "uzbek": 16,
+        "top_correct": 31,
+        "unstable": 0,
+        "ties": 0
+      }
+    },
+    "whole_to_split": {
+      "measurements": 288,
+      "exact": 0,
+      "choice_changed": 21,
+      "vocabulary_changed": 12,
+      "gained": 2,
+      "lost": 2,
+      "switch": 7,
+      "max_delta": 0.670341492
+    },
+    "split_to_reuse": {
+      "measurements": 288,
+      "exact": 288,
+      "choice_changed": 0,
+      "vocabulary_changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "switch": 0,
+      "max_delta": 0
+    },
+    "whole_to_reuse": {
+      "measurements": 288,
+      "exact": 0,
+      "choice_changed": 21,
+      "vocabulary_changed": 12,
+      "gained": 2,
+      "lost": 2,
+      "switch": 7,
+      "max_delta": 0.670341492
+    }
+  },
+  "q8": {
+    "file_mib": 644.41,
+    "scores": {
+      "whole": {
+        "correct": 43,
+        "english": 30,
+        "uzbek": 13,
+        "top_correct": 30,
+        "unstable": 0,
+        "ties": 0
+      },
+      "split": {
+        "correct": 45,
+        "english": 32,
+        "uzbek": 13,
+        "top_correct": 32,
+        "unstable": 0,
+        "ties": 0
+      },
+      "reuse": {
+        "correct": 45,
+        "english": 32,
+        "uzbek": 13,
+        "top_correct": 32,
+        "unstable": 0,
+        "ties": 0
+      }
+    },
+    "whole_to_split": {
+      "measurements": 288,
+      "exact": 0,
+      "choice_changed": 9,
+      "vocabulary_changed": 9,
+      "gained": 2,
+      "lost": 0,
+      "switch": 3,
+      "max_delta": 0.356075287
+    },
+    "split_to_reuse": {
+      "measurements": 288,
+      "exact": 288,
+      "choice_changed": 0,
+      "vocabulary_changed": 0,
+      "gained": 0,
+      "lost": 0,
+      "switch": 0,
+      "max_delta": 0
+    },
+    "whole_to_reuse": {
+      "measurements": 288,
+      "exact": 0,
+      "choice_changed": 9,
+      "vocabulary_changed": 9,
+      "gained": 2,
+      "lost": 0,
+      "switch": 3,
+      "max_delta": 0.356075287
+    }
+  },
+  "q8_to_q4": {
+    "measurements": 288,
+    "exact": 0,
+    "choice_changed": 78,
+    "vocabulary_changed": 78,
+    "gained": 9,
+    "lost": 5,
+    "switch": 26,
+    "max_delta": 2.520061493
+  }
+}

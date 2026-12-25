@@ -1,0 +1,7 @@
+model	method	comparisons	exact	changed	max_delta
+q4	whole	288	288	0	0.0
+q4	split	288	288	0	0.0
+q4	reuse	288	288	0	0.0
+q8	whole	288	288	0	0.0
+q8	split	288	288	0	0.0
+q8	reuse	288	288	0	0.0

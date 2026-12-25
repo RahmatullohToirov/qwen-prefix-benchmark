@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the version you used and identify your hardware when reporting new measurements."
+title: "Prefix Lab: Quantization and shared-prefix inference in English and Uzbek"
+type: software
+authors:
+  - family-names: Toirov
+    given-names: Rahmatulloh
+version: 0.1.0
+date-released: '2026-12-25'
+license: MIT
+repository-code: "https://github.com/RahmatullohToirov/qwen-prefix-benchmark"
+url: "https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/"
+keywords:
+  - quantization
+  - inference
+  - prefix caching
+  - Uzbek
+  - Qwen

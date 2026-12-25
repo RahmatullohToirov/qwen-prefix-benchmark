@@ -1,0 +1,5 @@
+model	phase	comparisons	identical_scores	same_top_id	same_choice	max_delta
+q4	build	72	72	72	72	0.0
+q4	hit	216	216	216	216	0.0
+q8	build	72	72	72	72	0.0
+q8	hit	216	216	216	216	0.0
