@@ -1,0 +1,17 @@
+model	left	right	requests	n	first_id_changes	sequence_changes	gained	lost
+q4	whole	split	first	48	0	2	0	0
+q4	whole	split	later	144	1	7	0	0
+q4	split	reuse	first	48	0	0	0	0
+q4	split	reuse	later	144	0	0	0	0
+q4	whole	whole_first	first	48	0	0	0	0
+q4	whole	whole_first	later	144	1	7	0	0
+q4	reuse	whole_first	first	48	0	2	0	0
+q4	reuse	whole_first	later	144	0	0	0	0
+q8	whole	split	first	48	1	3	0	0
+q8	whole	split	later	144	1	3	1	0
+q8	split	reuse	first	48	0	0	0	0
+q8	split	reuse	later	144	0	0	0	0
+q8	whole	whole_first	first	48	0	0	0	0
+q8	whole	whole_first	later	144	1	3	1	0
+q8	reuse	whole_first	first	48	1	3	0	0
+q8	reuse	whole_first	later	144	0	0	0	0

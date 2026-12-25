@@ -7,3 +7,5 @@ results/* linguist-generated=true
 docs/data.js linguist-generated=true
 docs/checks.js linguist-generated=true
 docs/fonts/** linguist-vendored=true
+docs/generation-data.js linguist-generated=true
+docs/crossed-data.js linguist-generated=true

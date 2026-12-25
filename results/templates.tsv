@@ -1,0 +1,9 @@
+model	system	question	questions	exact8	exact24	contains_code	echo	limit	replay_matches
+q4	en	en	96	76	76	76	7	0	96
+q4	en	uz	96	29	29	29	11	0	NA
+q4	uz	en	96	0	0	56	0	0	NA
+q4	uz	uz	96	0	0	13	25	0	96
+q8	en	en	96	75	75	75	7	0	96
+q8	en	uz	96	28	28	28	13	0	NA
+q8	uz	en	96	0	0	58	0	0	NA
+q8	uz	uz	96	2	2	16	27	0	96

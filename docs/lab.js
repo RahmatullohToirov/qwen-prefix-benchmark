@@ -1,5 +1,6 @@
 "use strict";
 const el = id => document.getElementById(id);
+const sectionLinks = document.querySelectorAll('nav a[href^="#"], .explain a[href^="#"]');
 const fields = el("controls").elements;
 const methods = {whole:"Whole prompt",split:"Split, recompute",reuse:"Split, reuse"};
 const letters = [..."ABCD"];
@@ -44,7 +45,7 @@ function render() {
   current = card;
   const hash = "#"+[model,card.id,count,question+1,strategy,trial+1].join("/");
   history.replaceState(null,"",hash+section);
-  for (const link of document.querySelectorAll("nav a, .explain a")) {
+  for (const link of sectionLinks) {
     link.href = hash+"/"+link.dataset.target;
   }
   const cell = lab.speed.find(r => r.language === lang && r.rows === card.size && r.model === model && r.requests === count);
@@ -168,7 +169,7 @@ function restore() {
   render();
   if (section) el(target).scrollIntoView();
 }
-for (const link of document.querySelectorAll("nav a, .explain a")) {
+for (const link of sectionLinks) {
   link.dataset.target = link.hash.slice(1);
   link.addEventListener("click",event=>{
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -2,15 +2,25 @@
 
 **When does a shared prompt save time, and can it change a model’s answer?**
 
-[Open the experiment](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/) · [Oʻzbekcha](README.uz.md) · [Protocol](METHODS.md) · [Data](data/) · [Download the release](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/tag/v0.1.0)
+[First token](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/) · [Generated answers](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) · [Oʻzbekcha](README.uz.md) · [Protocol](METHODS.md) · [Data](data/) · [Download the release](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/tag/v0.2.0)
 
 Four questions refer to the same parcel list. A small language model can read the list every time or keep the attention keys and values from the first read. Prefix Lab measures both paths on CPU with two quantizations of [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF), using matched English and Uzbek questions.
 
-**The split mattered.** Simply processing the list and question in separate calls changed 7 of 96 Q4 choices and 3 of 96 Q8 choices. Once the split was held fixed, all **432 cache hits** matched fresh recomputation exactly on the four candidate scores and the top vocabulary token ID. [Inspect the comparisons](results/cache.tsv).
+**The split mattered in the first-token study.** Simply processing the list and question in separate calls changed 7 of 96 Q4 choices and 3 of 96 Q8 choices. Once the split was held fixed, all **432 cache hits in the initial run** matched fresh recomputation exactly on the four candidate scores and the top vocabulary token ID. [Inspect the comparisons](results/cache.tsv).
 
 [![Prefix Lab dashboard with workload controls, paired speedup and three latency bars for a four-question Uzbek session](docs/preview.png)](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/)
 
-## When did reuse pay off?
+## What changes when the model writes an answer?
+
+The [generation study](GENERATION.md) adds 192 prompts, 12 new lists and a fourth execution path. It reads the first request whole, then keeps only the shared prefix. Both languages use the same input token budget. This time Qwen has to write a complete code such as `D-844`.
+
+- **Time through the last token.** Whole-first reuse was 1.36–2.26× as fast as rereading each whole prompt across eight settings. It beat split-first reuse on 87 of 91 [paired sessions with identical output sequences](results/policies.tsv).
+- **Later tokens matter.** Splitting changed 15 of 384 generated sequences. Only three changes were visible at token one. [Watch parcel 764 change](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html#q8/g05-04-en/2/split/exact24/trace) from `D-826` to the correct `D-844`.
+- **Format matters too.** With an Uzbek instruction and English question, Q4 included the right code in 56 of 96 outputs, yet none matched the code alone. [Switch the scoring rule](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html#q4/g05-04-uz/2/whole/contains_code/templates) to see why.
+
+[Generation protocol](GENERATION.md) · [Per-token traces](data/) · [Error counts](results/generation.tsv) · [Template comparison](results/templates.tsv)
+
+## When did reuse pay off in the first-token study?
 
 On one Apple M5 with four CPU threads, splitting the first request cost extra time in all 12 settings. Reuse became faster by question two in ten settings and by question three in the two shortest Q4 workloads. The table includes the cost of the first read.
 
@@ -69,17 +79,21 @@ cd qwen-prefix-benchmark
 python3 -m unittest discover -s tests
 python3 -m prefixlab.report
 python3 -m prefixlab.checks
+python3 -m prefixlab.generation
+python3 -m prefixlab.templates
 diff -ru results reproduced/results
 cmp docs/data.js reproduced/docs/data.js
 cmp docs/checks.js reproduced/docs/checks.js
+cmp docs/generation-data.js reproduced/docs/generation-data.js
+cmp docs/crossed-data.js reproduced/docs/crossed-data.js
 ```
 
-Open [docs/index.html](docs/index.html) locally in a browser, or unpack the [offline explorer](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/download/v0.1.0/prefix-lab-offline.zip) and open `index.html`. Change the format, list size, language and question count, export paired timings as CSV, then inspect the exact prompts and logits.
+Open [docs/index.html](docs/index.html) locally in a browser, or unpack the [offline explorer](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/download/v0.2.0/prefix-lab-offline.zip) and open `index.html`. Change the format, list size, language and question count, export paired timings as CSV, then inspect the exact prompts and logits.
 
 To collect new measurements, follow [Run inference](METHODS.md#run-inference). The runner verifies both weight files, preserves the full input token sequence, checks the context limit and saves new traces separately.
 
 ## Scope
 
-This is a controlled diagnostic with four synthetic lists and 16 target parcels repeated across sizes and languages. The 96 inputs are related. Uzbek prompts use more tokens. The timer stops after prefill, before generation. Neither file is a full-precision reference. These measurements cannot establish a general model ranking, language proficiency or production throughput. A second CPU family and matched token budgets are the most useful next checks.
+The first-token study uses four synthetic lists with 16 targets and different token counts across languages. The generation study uses another 12 lists with 48 targets, matched token counts and a bounded output length. Both studies reuse targets across sizes and languages. Neither file is a full-precision reference. These measurements cannot establish a general model ranking, language proficiency or production throughput. A second CPU family and independently reviewed bilingual prompt variants would help test how well these results generalize.
 
 [Contribute a replication](CONTRIBUTING.md) · [Cite this release](CITATION.cff) · [MIT license](LICENSE). Included DM Sans and IBM Plex Mono files retain their [font licenses](docs/fonts/). Qwen weights remain upstream.

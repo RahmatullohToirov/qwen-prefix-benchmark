@@ -91,6 +91,63 @@ def check(page, url, width):
     assert page.evaluate("document.body.scrollWidth <= innerWidth")
 
 
+def generation_check(page):
+    at = page.locator
+    at("a.generation-link").click()
+    at("#chart .rail").first.wait_for()
+    assert at("#chart .rail").count() == 4
+    assert "314 shared" in at("#budget").inner_text()
+    assert "2.26×" in at("#chart .metric").last.inner_text()
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+    at("#size").select_option("4")
+    at("#language").select_option("uz")
+    assert "74 shared" in at("#budget").inner_text()
+    assert "12 of 12" in at("#policy").inner_text()
+    at("#comparison summary").click()
+    with page.expect_download() as info:
+        at("#download").click()
+    with info.value.path().open() as f:
+        selected = list(csv.DictReader(f))
+    with (ROOT / "results/generation.tsv").open() as f:
+        table = list(csv.DictReader(f, delimiter="\t"))
+    assert selected == [
+        r for r in table if (r["model"], r["language"], r["rows"]) == ("q8", "uz", "4")
+    ]
+    at("#next-error").click()
+    assert at("#outputs .verdict:not(.exact)").count() > 0
+    at("#next-difference").click()
+    assert len(set(at("#outputs code").all_text_contents())) > 1
+    at("#language").select_option("en")
+    at("#size").select_option("4")
+    at("#list").select_option("5")
+    at("#query").select_option("2")
+    at("#path").select_option("split")
+    assert at("#outputs code").all_text_contents() == [
+        "D-826",
+        "D-844",
+        "D-844",
+        "D-844",
+    ]
+    assert at("#tokens span").count() == 6
+    assert "Stop" in at("#tokens span").last.inner_text()
+    assert page.url.endswith("#q8/g05-04-en/2/split/exact24/trace")
+    page.reload()
+    assert "764" in at("#ask").inner_text()
+    at("#trace summary").click()
+    assert "764 | D-844" in at("#input").inner_text()
+    at("#format").select_option("q4")
+    at('nav a[data-section="templates"]').click()
+    assert "0/96 exact" in at("#cross article").nth(2).inner_text()
+    at("#scoring").select_option("contains_code")
+    page.reload()
+    assert at("#cross article").count() == 4
+    assert "56/96 contain it" in at("#cross article").nth(2).inner_text()
+    assert "D-844" in at("#cross article").nth(2).inner_text()
+    at("#cross summary").nth(2).click()
+    assert "Jadvaldan" in at("#cross pre").nth(2).inner_text()
+    assert page.evaluate("document.body.scrollWidth <= innerWidth")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", default=(ROOT / "docs/index.html").as_uri())
@@ -101,6 +158,7 @@ if __name__ == "__main__":
             errors = []
             page.on("pageerror", lambda exc: errors.append(str(exc)))
             check(page, args.url, width)
+            generation_check(page)
             assert not errors, errors
             page.close()
             print(f"Passed at {width}px")

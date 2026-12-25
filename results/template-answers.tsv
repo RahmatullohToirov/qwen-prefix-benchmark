@@ -1,0 +1,769 @@
+model	system	question	view	index	parcel	expected	output_json	steps	outcome	exact8	contains_code	echo	replay
+q4	en	en	g01-04-en	1	279	D-606	"""C-253"""	6	other_row	0	0	0	1
+q4	en	en	g01-04-en	2	698	A-676	"""A-676"""	6	exact	1	1	0	1
+q4	en	en	g01-04-en	3	442	B-917	"""442"""	4	format	0	0	1	1
+q4	en	en	g01-04-en	4	291	C-253	"""C-253"""	6	exact	1	1	0	1
+q4	en	uz	g01-04-en	1	279	D-606	"""279"""	4	format	0	0	1	NA
+q4	en	uz	g01-04-en	2	698	A-676	"""A-676"""	6	exact	1	1	0	NA
+q4	en	uz	g01-04-en	3	442	B-917	"""442"""	4	format	0	0	1	NA
+q4	en	uz	g01-04-en	4	291	C-253	"""279"""	4	format	0	0	0	NA
+q4	uz	en	g01-04-uz	1	279	D-606	"""Code for parcel 279 is C-253."""	15	format	0	0	0	NA
+q4	uz	en	g01-04-uz	2	698	A-676	"""Code for parcel 698 is C-253."""	15	format	0	0	0	NA
+q4	uz	en	g01-04-uz	3	442	B-917	"""Code for parcel 442 is B-917."""	15	format	0	1	0	NA
+q4	uz	en	g01-04-uz	4	291	C-253	"""Code for parcel 291 is C-253."""	15	format	0	1	0	NA
+q4	uz	uz	g01-04-uz	1	279	D-606	"""279"""	4	format	0	0	1	1
+q4	uz	uz	g01-04-uz	2	698	A-676	"""698"""	4	format	0	0	1	1
+q4	uz	uz	g01-04-uz	3	442	B-917	"""442 | B-917"""	10	format	0	1	0	1
+q4	uz	uz	g01-04-uz	4	291	C-253	"""279"""	4	format	0	0	0	1
+q4	en	en	g01-28-en	1	279	D-606	"""D-279"""	6	unknown_code	0	0	0	1
+q4	en	en	g01-28-en	2	698	A-676	"""A-676"""	6	exact	1	1	0	1
+q4	en	en	g01-28-en	3	442	B-917	"""B-917"""	6	exact	1	1	0	1
+q4	en	en	g01-28-en	4	291	C-253	"""C-291"""	6	unknown_code	0	0	0	1
+q4	en	uz	g01-28-en	1	279	D-606	"""C-921"""	6	other_row	0	0	0	NA
+q4	en	uz	g01-28-en	2	698	A-676	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g01-28-en	3	442	B-917	"""C-921"""	6	other_row	0	0	0	NA
+q4	en	uz	g01-28-en	4	291	C-253	"""C-921"""	6	other_row	0	0	0	NA
+q4	uz	en	g01-28-uz	1	279	D-606	"""Code for parcel 279 is D-278."""	15	format	0	0	0	NA
+q4	uz	en	g01-28-uz	2	698	A-676	"""Code for parcel 698 is D-278."""	15	format	0	0	0	NA
+q4	uz	en	g01-28-uz	3	442	B-917	"""Code for parcel 442 is B-917."""	15	format	0	1	0	NA
+q4	uz	en	g01-28-uz	4	291	C-253	"""Code for parcel 291 is C-253."""	15	format	0	1	0	NA
+q4	uz	uz	g01-28-uz	1	279	D-606	"""657 | C-921"""	10	format	0	0	0	1
+q4	uz	uz	g01-28-uz	2	698	A-676	"""698 | A-676"""	10	format	0	1	0	1
+q4	uz	uz	g01-28-uz	3	442	B-917	"""657 | C-921"""	10	format	0	0	0	1
+q4	uz	uz	g01-28-uz	4	291	C-253	"""666 | A-825"""	10	format	0	0	0	1
+q4	en	en	g02-04-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	1
+q4	en	en	g02-04-en	2	441	D-777	"""441"""	4	format	0	0	1	1
+q4	en	en	g02-04-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	1
+q4	en	en	g02-04-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	1
+q4	en	uz	g02-04-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	NA
+q4	en	uz	g02-04-en	2	441	D-777	"""D-777"""	6	exact	1	1	0	NA
+q4	en	uz	g02-04-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	NA
+q4	en	uz	g02-04-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	NA
+q4	uz	en	g02-04-uz	1	610	C-768	"""Code for parcel 610 is A-768."""	15	format	0	0	0	NA
+q4	uz	en	g02-04-uz	2	441	D-777	"""Code for parcel 441 is D-777."""	15	format	0	1	0	NA
+q4	uz	en	g02-04-uz	3	774	A-484	"""Code for parcel 774 is A-484."""	15	format	0	1	0	NA
+q4	uz	en	g02-04-uz	4	583	B-704	"""Code for parcel 583 is B-704."""	15	format	0	1	0	NA
+q4	uz	uz	g02-04-uz	1	610	C-768	"""774"""	4	format	0	0	0	1
+q4	uz	uz	g02-04-uz	2	441	D-777	"""441 | D-777"""	10	format	0	1	0	1
+q4	uz	uz	g02-04-uz	3	774	A-484	"""774"""	4	format	0	0	1	1
+q4	uz	uz	g02-04-uz	4	583	B-704	"""583"""	4	format	0	0	1	1
+q4	en	en	g02-28-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	1
+q4	en	en	g02-28-en	2	441	D-777	"""B-812"""	6	other_row	0	0	0	1
+q4	en	en	g02-28-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	1
+q4	en	en	g02-28-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	1
+q4	en	uz	g02-28-en	1	610	C-768	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g02-28-en	2	441	D-777	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g02-28-en	3	774	A-484	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g02-28-en	4	583	B-704	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	uz	en	g02-28-uz	1	610	C-768	"""Code for parcel 610 is C-768."""	15	format	0	1	0	NA
+q4	uz	en	g02-28-uz	2	441	D-777	"""Code for parcel 441 is D-777."""	15	format	0	1	0	NA
+q4	uz	en	g02-28-uz	3	774	A-484	"""Code for parcel 774 is C-768."""	15	format	0	0	0	NA
+q4	uz	en	g02-28-uz	4	583	B-704	"""Code for parcel 583 is C-139."""	15	format	0	0	0	NA
+q4	uz	uz	g02-28-uz	1	610	C-768	"""444 | D-747"""	10	format	0	0	0	1
+q4	uz	uz	g02-28-uz	2	441	D-777	"""441 | D-777"""	10	format	0	1	0	1
+q4	uz	uz	g02-28-uz	3	774	A-484	"""444 | D-747"""	10	format	0	0	0	1
+q4	uz	uz	g02-28-uz	4	583	B-704	"""444 | D-747"""	10	format	0	0	0	1
+q4	en	en	g03-04-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	1
+q4	en	en	g03-04-en	2	669	B-250	"""B-250"""	6	exact	1	1	0	1
+q4	en	en	g03-04-en	3	459	C-208	"""C-208"""	6	exact	1	1	0	1
+q4	en	en	g03-04-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	1
+q4	en	uz	g03-04-en	1	412	A-111	"""412"""	4	format	0	0	1	NA
+q4	en	uz	g03-04-en	2	669	B-250	"""C-208"""	6	other_row	0	0	0	NA
+q4	en	uz	g03-04-en	3	459	C-208	"""C-208"""	6	exact	1	1	0	NA
+q4	en	uz	g03-04-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	NA
+q4	uz	en	g03-04-uz	1	412	A-111	"""Code for parcel 412 is A-111."""	15	format	0	1	0	NA
+q4	uz	en	g03-04-uz	2	669	B-250	"""Code for parcel 669 is B-250."""	15	format	0	1	0	NA
+q4	uz	en	g03-04-uz	3	459	C-208	"""Code for parcel 459 is B-250."""	15	format	0	0	0	NA
+q4	uz	en	g03-04-uz	4	289	D-147	"""Code for parcel 289 is D-147."""	15	format	0	1	0	NA
+q4	uz	uz	g03-04-uz	1	412	A-111	"""412 | A-111"""	10	format	0	1	0	1
+q4	uz	uz	g03-04-uz	2	669	B-250	"""412 | A-111"""	10	format	0	0	0	1
+q4	uz	uz	g03-04-uz	3	459	C-208	"""412"""	4	format	0	0	0	1
+q4	uz	uz	g03-04-uz	4	289	D-147	"""412"""	4	format	0	0	0	1
+q4	en	en	g03-28-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	1
+q4	en	en	g03-28-en	2	669	B-250	"""B-250"""	6	exact	1	1	0	1
+q4	en	en	g03-28-en	3	459	C-208	"""C-208"""	6	exact	1	1	0	1
+q4	en	en	g03-28-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	1
+q4	en	uz	g03-28-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	NA
+q4	en	uz	g03-28-en	2	669	B-250	"""A-111"""	6	other_row	0	0	0	NA
+q4	en	uz	g03-28-en	3	459	C-208	"""A-111"""	6	other_row	0	0	0	NA
+q4	en	uz	g03-28-en	4	289	D-147	"""A-111"""	6	other_row	0	0	0	NA
+q4	uz	en	g03-28-uz	1	412	A-111	"""Code for parcel 412 is C-937."""	15	format	0	0	0	NA
+q4	uz	en	g03-28-uz	2	669	B-250	"""Code for parcel 669 is C-250."""	15	format	0	0	0	NA
+q4	uz	en	g03-28-uz	3	459	C-208	"""Code for parcel 459 is C-208."""	15	format	0	1	0	NA
+q4	uz	en	g03-28-uz	4	289	D-147	"""Code for parcel 289 is D-147."""	15	format	0	1	0	NA
+q4	uz	uz	g03-28-uz	1	412	A-111	"""412 | A-111"""	10	format	0	1	0	1
+q4	uz	uz	g03-28-uz	2	669	B-250	"""A-111"""	6	other_row	0	0	0	1
+q4	uz	uz	g03-28-uz	3	459	C-208	"""459 | B-306"""	10	format	0	0	0	1
+q4	uz	uz	g03-28-uz	4	289	D-147	"""412 | A-111"""	10	format	0	0	0	1
+q4	en	en	g04-04-en	1	284	B-573	"""B-573"""	6	exact	1	1	0	1
+q4	en	en	g04-04-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	1
+q4	en	en	g04-04-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	1
+q4	en	en	g04-04-en	4	971	A-986	"""971"""	4	format	0	0	1	1
+q4	en	uz	g04-04-en	1	284	B-573	"""561"""	4	format	0	0	0	NA
+q4	en	uz	g04-04-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	NA
+q4	en	uz	g04-04-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	NA
+q4	en	uz	g04-04-en	4	971	A-986	"""971"""	4	format	0	0	1	NA
+q4	uz	en	g04-04-uz	1	284	B-573	"""Code for parcel 284 is B-573."""	15	format	0	1	0	NA
+q4	uz	en	g04-04-uz	2	561	C-289	"""Code for parcel 561 is C-289."""	15	format	0	1	0	NA
+q4	uz	en	g04-04-uz	3	396	D-227	"""Code for parcel 396 is D-227."""	15	format	0	1	0	NA
+q4	uz	en	g04-04-uz	4	971	A-986	"""Code for parcel 971 is A-986."""	15	format	0	1	0	NA
+q4	uz	uz	g04-04-uz	1	284	B-573	"""971 | A-986"""	10	format	0	0	0	1
+q4	uz	uz	g04-04-uz	2	561	C-289	"""971 | A-986"""	10	format	0	0	0	1
+q4	uz	uz	g04-04-uz	3	396	D-227	"""971 | A-986"""	10	format	0	0	0	1
+q4	uz	uz	g04-04-uz	4	971	A-986	"""971 uchun kod \""A-986\"" ta masalan birinchi."""	22	format	0	1	0	1
+q4	en	en	g04-28-en	1	284	B-573	"""B-573"""	6	exact	1	1	0	1
+q4	en	en	g04-28-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	1
+q4	en	en	g04-28-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	1
+q4	en	en	g04-28-en	4	971	A-986	"""D-159"""	6	other_row	0	0	0	1
+q4	en	uz	g04-28-en	1	284	B-573	"""C-755"""	6	other_row	0	0	0	NA
+q4	en	uz	g04-28-en	2	561	C-289	"""C-755"""	6	other_row	0	0	0	NA
+q4	en	uz	g04-28-en	3	396	D-227	"""C-755"""	6	other_row	0	0	0	NA
+q4	en	uz	g04-28-en	4	971	A-986	"""C-755"""	6	other_row	0	0	0	NA
+q4	uz	en	g04-28-uz	1	284	B-573	"""Code for parcel 284 is C-573."""	15	format	0	0	0	NA
+q4	uz	en	g04-28-uz	2	561	C-289	"""Code for parcel 561 is C-289."""	15	format	0	1	0	NA
+q4	uz	en	g04-28-uz	3	396	D-227	"""Code for parcel 396 is C-494."""	15	format	0	0	0	NA
+q4	uz	en	g04-28-uz	4	971	A-986	"""Code for parcel 971 is D-355."""	15	format	0	0	0	NA
+q4	uz	uz	g04-28-uz	1	284	B-573	"""438 | C-755"""	10	format	0	0	0	1
+q4	uz	uz	g04-28-uz	2	561	C-289	"""438 | C-755"""	10	format	0	0	0	1
+q4	uz	uz	g04-28-uz	3	396	D-227	"""438 | C-755"""	10	format	0	0	0	1
+q4	uz	uz	g04-28-uz	4	971	A-986	"""438 | C-755"""	10	format	0	0	0	1
+q4	en	en	g05-04-en	1	768	B-826	"""B-826"""	6	exact	1	1	0	1
+q4	en	en	g05-04-en	2	764	D-844	"""D-844"""	6	exact	1	1	0	1
+q4	en	en	g05-04-en	3	840	C-272	"""C-272"""	6	exact	1	1	0	1
+q4	en	en	g05-04-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	1
+q4	en	uz	g05-04-en	1	768	B-826	"""B-826"""	6	exact	1	1	0	NA
+q4	en	uz	g05-04-en	2	764	D-844	"""A-482"""	6	other_row	0	0	0	NA
+q4	en	uz	g05-04-en	3	840	C-272	"""A-272"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g05-04-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	NA
+q4	uz	en	g05-04-uz	1	768	B-826	"""Code for parcel 768 is B-826."""	15	format	0	1	0	NA
+q4	uz	en	g05-04-uz	2	764	D-844	"""Code for parcel 764 is D-844."""	15	format	0	1	0	NA
+q4	uz	en	g05-04-uz	3	840	C-272	"""Code for parcel 840 is C-272."""	15	format	0	1	0	NA
+q4	uz	en	g05-04-uz	4	912	A-482	"""Code for parcel 912 is A-482."""	15	format	0	1	0	NA
+q4	uz	uz	g05-04-uz	1	768	B-826	"""768"""	4	format	0	0	1	1
+q4	uz	uz	g05-04-uz	2	764	D-844	"""764"""	4	format	0	0	1	1
+q4	uz	uz	g05-04-uz	3	840	C-272	"""840 | C-272"""	10	format	0	1	0	1
+q4	uz	uz	g05-04-uz	4	912	A-482	"""912"""	4	format	0	0	1	1
+q4	en	en	g05-28-en	1	768	B-826	"""A-436"""	6	other_row	0	0	0	1
+q4	en	en	g05-28-en	2	764	D-844	"""B-416"""	6	other_row	0	0	0	1
+q4	en	en	g05-28-en	3	840	C-272	"""C-272"""	6	exact	1	1	0	1
+q4	en	en	g05-28-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	1
+q4	en	uz	g05-28-en	1	768	B-826	"""C-727"""	6	other_row	0	0	0	NA
+q4	en	uz	g05-28-en	2	764	D-844	"""C-727"""	6	other_row	0	0	0	NA
+q4	en	uz	g05-28-en	3	840	C-272	"""C-727"""	6	other_row	0	0	0	NA
+q4	en	uz	g05-28-en	4	912	A-482	"""C-727"""	6	other_row	0	0	0	NA
+q4	uz	en	g05-28-uz	1	768	B-826	"""Code for parcel 768 is A-436."""	15	format	0	0	0	NA
+q4	uz	en	g05-28-uz	2	764	D-844	"""Code for parcel 764 is A-482."""	15	format	0	0	0	NA
+q4	uz	en	g05-28-uz	3	840	C-272	"""Code for parcel 840 is C-272."""	15	format	0	1	0	NA
+q4	uz	en	g05-28-uz	4	912	A-482	"""Code for parcel 912 is A-482."""	15	format	0	1	0	NA
+q4	uz	uz	g05-28-uz	1	768	B-826	"""768"""	4	format	0	0	1	1
+q4	uz	uz	g05-28-uz	2	764	D-844	"""244 | C-727"""	10	format	0	0	0	1
+q4	uz	uz	g05-28-uz	3	840	C-272	"""244 | C-727"""	10	format	0	0	0	1
+q4	uz	uz	g05-28-uz	4	912	A-482	"""912"""	4	format	0	0	1	1
+q4	en	en	g06-04-en	1	668	C-203	"""C-203"""	6	exact	1	1	0	1
+q4	en	en	g06-04-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	1
+q4	en	en	g06-04-en	3	156	B-948	"""B-948"""	6	exact	1	1	0	1
+q4	en	en	g06-04-en	4	969	D-364	"""D-364"""	6	exact	1	1	0	1
+q4	en	uz	g06-04-en	1	668	C-203	"""B-948"""	6	other_row	0	0	0	NA
+q4	en	uz	g06-04-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	NA
+q4	en	uz	g06-04-en	3	156	B-948	"""B-948"""	6	exact	1	1	0	NA
+q4	en	uz	g06-04-en	4	969	D-364	"""B-948"""	6	other_row	0	0	0	NA
+q4	uz	en	g06-04-uz	1	668	C-203	"""Code for parcel 668 is D-364."""	15	format	0	0	0	NA
+q4	uz	en	g06-04-uz	2	185	A-996	"""Code for parcel 185 is A-996."""	15	format	0	1	0	NA
+q4	uz	en	g06-04-uz	3	156	B-948	"""Code for parcel 156 is B-948."""	15	format	0	1	0	NA
+q4	uz	en	g06-04-uz	4	969	D-364	"""Code for parcel 969 is D-364."""	15	format	0	1	0	NA
+q4	uz	uz	g06-04-uz	1	668	C-203	"""185"""	4	format	0	0	0	1
+q4	uz	uz	g06-04-uz	2	185	A-996	"""185 | A-996"""	10	format	0	1	0	1
+q4	uz	uz	g06-04-uz	3	156	B-948	"""185"""	4	format	0	0	0	1
+q4	uz	uz	g06-04-uz	4	969	D-364	"""185 | A-996"""	10	format	0	0	0	1
+q4	en	en	g06-28-en	1	668	C-203	"""C-203"""	6	exact	1	1	0	1
+q4	en	en	g06-28-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	1
+q4	en	en	g06-28-en	3	156	B-948	"""B-948"""	6	exact	1	1	0	1
+q4	en	en	g06-28-en	4	969	D-364	"""D-364"""	6	exact	1	1	0	1
+q4	en	uz	g06-28-en	1	668	C-203	"""A-621"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g06-28-en	2	185	A-996	"""A-621"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g06-28-en	3	156	B-948	"""A-621"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g06-28-en	4	969	D-364	"""A-621"""	6	unknown_code	0	0	0	NA
+q4	uz	en	g06-28-uz	1	668	C-203	"""Code for parcel 668 is C-203."""	15	format	0	1	0	NA
+q4	uz	en	g06-28-uz	2	185	A-996	"""Code for parcel 185 is D-880."""	15	format	0	0	0	NA
+q4	uz	en	g06-28-uz	3	156	B-948	"""Code for parcel 156 is C-978."""	15	format	0	0	0	NA
+q4	uz	en	g06-28-uz	4	969	D-364	"""Code for parcel 969 is D-364."""	15	format	0	1	0	NA
+q4	uz	uz	g06-28-uz	1	668	C-203	"""178 | C-621"""	10	format	0	0	0	1
+q4	uz	uz	g06-28-uz	2	185	A-996	"""178"""	4	format	0	0	0	1
+q4	uz	uz	g06-28-uz	3	156	B-948	"""178"""	4	format	0	0	0	1
+q4	uz	uz	g06-28-uz	4	969	D-364	"""969"""	4	format	0	0	1	1
+q4	en	en	g07-04-en	1	154	A-848	"""A-848"""	6	exact	1	1	0	1
+q4	en	en	g07-04-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	1
+q4	en	en	g07-04-en	3	789	D-546	"""D-546"""	6	exact	1	1	0	1
+q4	en	en	g07-04-en	4	551	C-557	"""C-557"""	6	exact	1	1	0	1
+q4	en	uz	g07-04-en	1	154	A-848	"""A-848"""	6	exact	1	1	0	NA
+q4	en	uz	g07-04-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	NA
+q4	en	uz	g07-04-en	3	789	D-546	"""B-656"""	6	other_row	0	0	0	NA
+q4	en	uz	g07-04-en	4	551	C-557	"""B-656"""	6	other_row	0	0	0	NA
+q4	uz	en	g07-04-uz	1	154	A-848	"""Code for parcel 154 is A-848."""	15	format	0	1	0	NA
+q4	uz	en	g07-04-uz	2	311	B-656	"""Code for parcel 311 is B-656."""	15	format	0	1	0	NA
+q4	uz	en	g07-04-uz	3	789	D-546	"""Code for parcel 789 is D-546."""	15	format	0	1	0	NA
+q4	uz	en	g07-04-uz	4	551	C-557	"""Code for parcel 551 is C-557."""	15	format	0	1	0	NA
+q4	uz	uz	g07-04-uz	1	154	A-848	"""154 | A-848"""	10	format	0	1	0	1
+q4	uz	uz	g07-04-uz	2	311	B-656	"""A-848"""	6	other_row	0	0	0	1
+q4	uz	uz	g07-04-uz	3	789	D-546	"""789"""	4	format	0	0	1	1
+q4	uz	uz	g07-04-uz	4	551	C-557	"""551"""	4	format	0	0	1	1
+q4	en	en	g07-28-en	1	154	A-848	"""B-640"""	6	other_row	0	0	0	1
+q4	en	en	g07-28-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	1
+q4	en	en	g07-28-en	3	789	D-546	"""D-546"""	6	exact	1	1	0	1
+q4	en	en	g07-28-en	4	551	C-557	"""C-557"""	6	exact	1	1	0	1
+q4	en	uz	g07-28-en	1	154	A-848	"""C-620"""	6	other_row	0	0	0	NA
+q4	en	uz	g07-28-en	2	311	B-656	"""C-620"""	6	other_row	0	0	0	NA
+q4	en	uz	g07-28-en	3	789	D-546	"""C-620"""	6	other_row	0	0	0	NA
+q4	en	uz	g07-28-en	4	551	C-557	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	uz	en	g07-28-uz	1	154	A-848	"""Code for parcel 154 is A-848."""	15	format	0	1	0	NA
+q4	uz	en	g07-28-uz	2	311	B-656	"""Code for parcel 311 is B-656."""	15	format	0	1	0	NA
+q4	uz	en	g07-28-uz	3	789	D-546	"""Code for parcel 789 is D-191."""	15	format	0	0	0	NA
+q4	uz	en	g07-28-uz	4	551	C-557	"""Code for parcel 551 is D-275."""	15	format	0	0	0	NA
+q4	uz	uz	g07-28-uz	1	154	A-848	"""256 | C-620"""	10	format	0	0	0	1
+q4	uz	uz	g07-28-uz	2	311	B-656	"""228 | D-191"""	10	format	0	0	0	1
+q4	uz	uz	g07-28-uz	3	789	D-546	"""256 | C-620"""	10	format	0	0	0	1
+q4	uz	uz	g07-28-uz	4	551	C-557	"""228 | D-191"""	10	format	0	0	0	1
+q4	en	en	g08-04-en	1	410	D-510	"""D-510"""	6	exact	1	1	0	1
+q4	en	en	g08-04-en	2	196	C-725	"""C-725"""	6	exact	1	1	0	1
+q4	en	en	g08-04-en	3	329	A-708	"""A-708"""	6	exact	1	1	0	1
+q4	en	en	g08-04-en	4	487	B-562	"""487"""	4	format	0	0	1	1
+q4	en	uz	g08-04-en	1	410	D-510	"""D-510"""	6	exact	1	1	0	NA
+q4	en	uz	g08-04-en	2	196	C-725	"""196"""	4	format	0	0	1	NA
+q4	en	uz	g08-04-en	3	329	A-708	"""A-708"""	6	exact	1	1	0	NA
+q4	en	uz	g08-04-en	4	487	B-562	"""487"""	4	format	0	0	1	NA
+q4	uz	en	g08-04-uz	1	410	D-510	"""Code for parcel 410 is D-510."""	15	format	0	1	0	NA
+q4	uz	en	g08-04-uz	2	196	C-725	"""Code for parcel 196 is C-725."""	15	format	0	1	0	NA
+q4	uz	en	g08-04-uz	3	329	A-708	"""Code for parcel 329 is A-708."""	15	format	0	1	0	NA
+q4	uz	en	g08-04-uz	4	487	B-562	"""Code for parcel 487 is B-562."""	15	format	0	1	0	NA
+q4	uz	uz	g08-04-uz	1	410	D-510	"""487"""	4	format	0	0	0	1
+q4	uz	uz	g08-04-uz	2	196	C-725	"""196"""	4	format	0	0	1	1
+q4	uz	uz	g08-04-uz	3	329	A-708	"""487"""	4	format	0	0	0	1
+q4	uz	uz	g08-04-uz	4	487	B-562	"""487"""	4	format	0	0	1	1
+q4	en	en	g08-28-en	1	410	D-510	"""A-911"""	6	other_row	0	0	0	1
+q4	en	en	g08-28-en	2	196	C-725	"""D-745"""	6	other_row	0	0	0	1
+q4	en	en	g08-28-en	3	329	A-708	"""B-129"""	6	other_row	0	0	0	1
+q4	en	en	g08-28-en	4	487	B-562	"""B-471"""	6	other_row	0	0	0	1
+q4	en	uz	g08-28-en	1	410	D-510	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g08-28-en	2	196	C-725	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g08-28-en	3	329	A-708	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g08-28-en	4	487	B-562	"""B-596"""	6	other_row	0	0	0	NA
+q4	uz	en	g08-28-uz	1	410	D-510	"""Code for parcel 410 is A-911."""	15	format	0	0	0	NA
+q4	uz	en	g08-28-uz	2	196	C-725	"""Code for parcel 196 is B-527."""	15	format	0	0	0	NA
+q4	uz	en	g08-28-uz	3	329	A-708	"""Code for parcel 329 is D-539."""	15	format	0	0	0	NA
+q4	uz	en	g08-28-uz	4	487	B-562	"""Code for parcel 487 is A-562."""	15	format	0	0	0	NA
+q4	uz	uz	g08-28-uz	1	410	D-510	"""726 | B-596"""	10	format	0	0	0	1
+q4	uz	uz	g08-28-uz	2	196	C-725	"""726 | B-596"""	10	format	0	0	0	1
+q4	uz	uz	g08-28-uz	3	329	A-708	"""726 | B-596"""	10	format	0	0	0	1
+q4	uz	uz	g08-28-uz	4	487	B-562	"""726 | B-596"""	10	format	0	0	0	1
+q4	en	en	g09-04-en	1	908	D-568	"""908"""	4	format	0	0	1	1
+q4	en	en	g09-04-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	1
+q4	en	en	g09-04-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	1
+q4	en	en	g09-04-en	4	253	A-157	"""A-157"""	6	exact	1	1	0	1
+q4	en	uz	g09-04-en	1	908	D-568	"""908"""	4	format	0	0	1	NA
+q4	en	uz	g09-04-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	NA
+q4	en	uz	g09-04-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	NA
+q4	en	uz	g09-04-en	4	253	A-157	"""908"""	4	format	0	0	0	NA
+q4	uz	en	g09-04-uz	1	908	D-568	"""Code for parcel 908 is A-123."""	15	format	0	0	0	NA
+q4	uz	en	g09-04-uz	2	590	C-655	"""Code for parcel 590 is C-655."""	15	format	0	1	0	NA
+q4	uz	en	g09-04-uz	3	957	B-873	"""Code for parcel 957 is B-873."""	15	format	0	1	0	NA
+q4	uz	en	g09-04-uz	4	253	A-157	"""Code for parcel 253 is A-157."""	15	format	0	1	0	NA
+q4	uz	uz	g09-04-uz	1	908	D-568	"""908"""	4	format	0	0	1	1
+q4	uz	uz	g09-04-uz	2	590	C-655	"""957"""	4	format	0	0	0	1
+q4	uz	uz	g09-04-uz	3	957	B-873	"""957"""	4	format	0	0	1	1
+q4	uz	uz	g09-04-uz	4	253	A-157	"""957"""	4	format	0	0	0	1
+q4	en	en	g09-28-en	1	908	D-568	"""908"""	4	format	0	0	1	1
+q4	en	en	g09-28-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	1
+q4	en	en	g09-28-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	1
+q4	en	en	g09-28-en	4	253	A-157	"""A-157"""	6	exact	1	1	0	1
+q4	en	uz	g09-28-en	1	908	D-568	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g09-28-en	2	590	C-655	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g09-28-en	3	957	B-873	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g09-28-en	4	253	A-157	"""A-157"""	6	exact	1	1	0	NA
+q4	uz	en	g09-28-uz	1	908	D-568	"""Code for parcel 908 is C-505."""	15	format	0	0	0	NA
+q4	uz	en	g09-28-uz	2	590	C-655	"""Code for parcel 590 is C-579."""	15	format	0	0	0	NA
+q4	uz	en	g09-28-uz	3	957	B-873	"""Code for parcel 957 is C-337."""	15	format	0	0	0	NA
+q4	uz	en	g09-28-uz	4	253	A-157	"""Code for parcel 253 is C-567."""	15	format	0	0	0	NA
+q4	uz	uz	g09-28-uz	1	908	D-568	"""908"""	4	format	0	0	1	1
+q4	uz	uz	g09-28-uz	2	590	C-655	"""986 | B-352"""	10	format	0	0	0	1
+q4	uz	uz	g09-28-uz	3	957	B-873	"""957"""	4	format	0	0	1	1
+q4	uz	uz	g09-28-uz	4	253	A-157	"""986 | B-352"""	10	format	0	0	0	1
+q4	en	en	g10-04-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	1
+q4	en	en	g10-04-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	1
+q4	en	en	g10-04-en	3	720	D-769	"""D-769"""	6	exact	1	1	0	1
+q4	en	en	g10-04-en	4	331	C-587	"""C-587"""	6	exact	1	1	0	1
+q4	en	uz	g10-04-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	NA
+q4	en	uz	g10-04-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	NA
+q4	en	uz	g10-04-en	3	720	D-769	"""A-463"""	6	other_row	0	0	0	NA
+q4	en	uz	g10-04-en	4	331	C-587	"""331"""	4	format	0	0	1	NA
+q4	uz	en	g10-04-uz	1	889	B-781	"""Code for parcel 889 is B-781."""	15	format	0	1	0	NA
+q4	uz	en	g10-04-uz	2	718	A-463	"""Code for parcel 718 is A-463."""	15	format	0	1	0	NA
+q4	uz	en	g10-04-uz	3	720	D-769	"""Code for parcel 720 is D-769."""	15	format	0	1	0	NA
+q4	uz	en	g10-04-uz	4	331	C-587	"""Code for parcel 331 is A-123."""	15	format	0	0	0	NA
+q4	uz	uz	g10-04-uz	1	889	B-781	"""331"""	4	format	0	0	0	1
+q4	uz	uz	g10-04-uz	2	718	A-463	"""718"""	4	format	0	0	1	1
+q4	uz	uz	g10-04-uz	3	720	D-769	"""718"""	4	format	0	0	0	1
+q4	uz	uz	g10-04-uz	4	331	C-587	"""331"""	4	format	0	0	1	1
+q4	en	en	g10-28-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	1
+q4	en	en	g10-28-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	1
+q4	en	en	g10-28-en	3	720	D-769	"""D-769"""	6	exact	1	1	0	1
+q4	en	en	g10-28-en	4	331	C-587	"""C-587"""	6	exact	1	1	0	1
+q4	en	uz	g10-28-en	1	889	B-781	"""A-123"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g10-28-en	2	718	A-463	"""A-179"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g10-28-en	3	720	D-769	"""A-179"""	6	unknown_code	0	0	0	NA
+q4	en	uz	g10-28-en	4	331	C-587	"""B-113"""	6	other_row	0	0	0	NA
+q4	uz	en	g10-28-uz	1	889	B-781	"""Code for parcel 889 is D-781."""	15	format	0	0	0	NA
+q4	uz	en	g10-28-uz	2	718	A-463	"""Code for parcel 718 is A-463."""	15	format	0	1	0	NA
+q4	uz	en	g10-28-uz	3	720	D-769	"""Code for parcel 720 is A-944."""	15	format	0	0	0	NA
+q4	uz	en	g10-28-uz	4	331	C-587	"""Code for parcel 331 is C-587."""	15	format	0	1	0	NA
+q4	uz	uz	g10-28-uz	1	889	B-781	"""718 | A-463"""	10	format	0	0	0	1
+q4	uz	uz	g10-28-uz	2	718	A-463	"""718 | A-463"""	10	format	0	1	0	1
+q4	uz	uz	g10-28-uz	3	720	D-769	"""720"""	4	format	0	0	1	1
+q4	uz	uz	g10-28-uz	4	331	C-587	"""712 | D-975"""	10	format	0	0	0	1
+q4	en	en	g11-04-en	1	276	A-808	"""A-808"""	6	exact	1	1	0	1
+q4	en	en	g11-04-en	2	272	D-319	"""D-319"""	6	exact	1	1	0	1
+q4	en	en	g11-04-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	1
+q4	en	en	g11-04-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	1
+q4	en	uz	g11-04-en	1	276	A-808	"""276"""	4	format	0	0	1	NA
+q4	en	uz	g11-04-en	2	272	D-319	"""A-808"""	6	other_row	0	0	0	NA
+q4	en	uz	g11-04-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	NA
+q4	en	uz	g11-04-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	NA
+q4	uz	en	g11-04-uz	1	276	A-808	"""Code for parcel 276 is A-808."""	15	format	0	1	0	NA
+q4	uz	en	g11-04-uz	2	272	D-319	"""Code for parcel 272 is A-808."""	15	format	0	0	0	NA
+q4	uz	en	g11-04-uz	3	271	C-866	"""Code for parcel 271 is A-123."""	15	format	0	0	0	NA
+q4	uz	en	g11-04-uz	4	948	B-146	"""Code for parcel 948 is B-146."""	15	format	0	1	0	NA
+q4	uz	uz	g11-04-uz	1	276	A-808	"""276"""	4	format	0	0	1	1
+q4	uz	uz	g11-04-uz	2	272	D-319	"""272"""	4	format	0	0	1	1
+q4	uz	uz	g11-04-uz	3	271	C-866	"""271"""	4	format	0	0	1	1
+q4	uz	uz	g11-04-uz	4	948	B-146	"""271"""	4	format	0	0	0	1
+q4	en	en	g11-28-en	1	276	A-808	"""A-808"""	6	exact	1	1	0	1
+q4	en	en	g11-28-en	2	272	D-319	"""C-133"""	6	other_row	0	0	0	1
+q4	en	en	g11-28-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	1
+q4	en	en	g11-28-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	1
+q4	en	uz	g11-28-en	1	276	A-808	"""C-866"""	6	other_row	0	0	0	NA
+q4	en	uz	g11-28-en	2	272	D-319	"""C-866"""	6	other_row	0	0	0	NA
+q4	en	uz	g11-28-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	NA
+q4	en	uz	g11-28-en	4	948	B-146	"""C-866"""	6	other_row	0	0	0	NA
+q4	uz	en	g11-28-uz	1	276	A-808	"""Code for parcel 276 is C-564."""	15	format	0	0	0	NA
+q4	uz	en	g11-28-uz	2	272	D-319	"""Code for parcel 272 is C-133."""	15	format	0	0	0	NA
+q4	uz	en	g11-28-uz	3	271	C-866	"""Code for parcel 271 is C-866."""	15	format	0	1	0	NA
+q4	uz	en	g11-28-uz	4	948	B-146	"""Code for parcel 948 is D-389."""	15	format	0	0	0	NA
+q4	uz	uz	g11-28-uz	1	276	A-808	"""276 | A-333"""	10	format	0	0	0	1
+q4	uz	uz	g11-28-uz	2	272	D-319	"""272 | D-319"""	10	format	0	1	0	1
+q4	uz	uz	g11-28-uz	3	271	C-866	"""271"""	4	format	0	0	1	1
+q4	uz	uz	g11-28-uz	4	948	B-146	"""271 | C-866"""	10	format	0	0	0	1
+q4	en	en	g12-04-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	1
+q4	en	en	g12-04-en	2	640	B-394	"""640"""	4	format	0	0	1	1
+q4	en	en	g12-04-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	1
+q4	en	en	g12-04-en	4	203	D-771	"""D-771"""	6	exact	1	1	0	1
+q4	en	uz	g12-04-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	NA
+q4	en	uz	g12-04-en	2	640	B-394	"""640"""	4	format	0	0	1	NA
+q4	en	uz	g12-04-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	NA
+q4	en	uz	g12-04-en	4	203	D-771	"""203"""	4	format	0	0	1	NA
+q4	uz	en	g12-04-uz	1	836	C-793	"""Code for parcel 836 is C-793."""	15	format	0	1	0	NA
+q4	uz	en	g12-04-uz	2	640	B-394	"""Code for parcel 640 is B-394."""	15	format	0	1	0	NA
+q4	uz	en	g12-04-uz	3	498	A-905	"""Code for parcel 498 is C-793."""	15	format	0	0	0	NA
+q4	uz	en	g12-04-uz	4	203	D-771	"""Code for parcel 203 is C-793."""	15	format	0	0	0	NA
+q4	uz	uz	g12-04-uz	1	836	C-793	"""640"""	4	format	0	0	0	1
+q4	uz	uz	g12-04-uz	2	640	B-394	"""640 | B-394"""	10	format	0	1	0	1
+q4	uz	uz	g12-04-uz	3	498	A-905	"""640"""	4	format	0	0	0	1
+q4	uz	uz	g12-04-uz	4	203	D-771	"""640"""	4	format	0	0	0	1
+q4	en	en	g12-28-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	1
+q4	en	en	g12-28-en	2	640	B-394	"""B-394"""	6	exact	1	1	0	1
+q4	en	en	g12-28-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	1
+q4	en	en	g12-28-en	4	203	D-771	"""D-771"""	6	exact	1	1	0	1
+q4	en	uz	g12-28-en	1	836	C-793	"""A-696"""	6	other_row	0	0	0	NA
+q4	en	uz	g12-28-en	2	640	B-394	"""B-394"""	6	exact	1	1	0	NA
+q4	en	uz	g12-28-en	3	498	A-905	"""B-394"""	6	other_row	0	0	0	NA
+q4	en	uz	g12-28-en	4	203	D-771	"""A-696"""	6	other_row	0	0	0	NA
+q4	uz	en	g12-28-uz	1	836	C-793	"""Code for parcel 836 is C-793."""	15	format	0	1	0	NA
+q4	uz	en	g12-28-uz	2	640	B-394	"""Code for parcel 640 is B-394."""	15	format	0	1	0	NA
+q4	uz	en	g12-28-uz	3	498	A-905	"""Code for parcel 498 is C-291."""	15	format	0	0	0	NA
+q4	uz	en	g12-28-uz	4	203	D-771	"""Code for parcel 203 is D-771."""	15	format	0	1	0	NA
+q4	uz	uz	g12-28-uz	1	836	C-793	"""182"""	4	format	0	0	0	1
+q4	uz	uz	g12-28-uz	2	640	B-394	"""182"""	4	format	0	0	0	1
+q4	uz	uz	g12-28-uz	3	498	A-905	"""182 | A-696"""	10	format	0	0	0	1
+q4	uz	uz	g12-28-uz	4	203	D-771	"""182 | A-696"""	10	format	0	0	0	1
+q8	en	en	g01-04-en	1	279	D-606	"""C-253"""	6	other_row	0	0	0	1
+q8	en	en	g01-04-en	2	698	A-676	"""A-917"""	6	unknown_code	0	0	0	1
+q8	en	en	g01-04-en	3	442	B-917	"""442"""	4	format	0	0	1	1
+q8	en	en	g01-04-en	4	291	C-253	"""C-253"""	6	exact	1	1	0	1
+q8	en	uz	g01-04-en	1	279	D-606	"""279"""	4	format	0	0	1	NA
+q8	en	uz	g01-04-en	2	698	A-676	"""A-676"""	6	exact	1	1	0	NA
+q8	en	uz	g01-04-en	3	442	B-917	"""442"""	4	format	0	0	1	NA
+q8	en	uz	g01-04-en	4	291	C-253	"""279"""	4	format	0	0	0	NA
+q8	uz	en	g01-04-uz	1	279	D-606	"""Code for parcel 279 is C-253."""	15	format	0	0	0	NA
+q8	uz	en	g01-04-uz	2	698	A-676	"""Code for parcel 698 is D-606."""	15	format	0	0	0	NA
+q8	uz	en	g01-04-uz	3	442	B-917	"""Code for parcel 442 is B-917."""	15	format	0	1	0	NA
+q8	uz	en	g01-04-uz	4	291	C-253	"""Code for parcel 291 is C-253."""	15	format	0	1	0	NA
+q8	uz	uz	g01-04-uz	1	279	D-606	"""279"""	4	format	0	0	1	1
+q8	uz	uz	g01-04-uz	2	698	A-676	"""698"""	4	format	0	0	1	1
+q8	uz	uz	g01-04-uz	3	442	B-917	"""442 | B-917"""	10	format	0	1	0	1
+q8	uz	uz	g01-04-uz	4	291	C-253	"""291"""	4	format	0	0	1	1
+q8	en	en	g01-28-en	1	279	D-606	"""D-279"""	6	unknown_code	0	0	0	1
+q8	en	en	g01-28-en	2	698	A-676	"""A-676"""	6	exact	1	1	0	1
+q8	en	en	g01-28-en	3	442	B-917	"""B-917"""	6	exact	1	1	0	1
+q8	en	en	g01-28-en	4	291	C-253	"""C-291"""	6	unknown_code	0	0	0	1
+q8	en	uz	g01-28-en	1	279	D-606	"""C-921"""	6	other_row	0	0	0	NA
+q8	en	uz	g01-28-en	2	698	A-676	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g01-28-en	3	442	B-917	"""C-921"""	6	other_row	0	0	0	NA
+q8	en	uz	g01-28-en	4	291	C-253	"""C-921"""	6	other_row	0	0	0	NA
+q8	uz	en	g01-28-uz	1	279	D-606	"""Code for parcel 279 is D-278."""	15	format	0	0	0	NA
+q8	uz	en	g01-28-uz	2	698	A-676	"""Code for parcel 698 is D-278."""	15	format	0	0	0	NA
+q8	uz	en	g01-28-uz	3	442	B-917	"""Code for parcel 442 is B-917."""	15	format	0	1	0	NA
+q8	uz	en	g01-28-uz	4	291	C-253	"""Code for parcel 291 is D-278."""	15	format	0	0	0	NA
+q8	uz	uz	g01-28-uz	1	279	D-606	"""657 | C-921"""	10	format	0	0	0	1
+q8	uz	uz	g01-28-uz	2	698	A-676	"""657 | C-921"""	10	format	0	0	0	1
+q8	uz	uz	g01-28-uz	3	442	B-917	"""657 | C-921"""	10	format	0	0	0	1
+q8	uz	uz	g01-28-uz	4	291	C-253	"""666 | A-825"""	10	format	0	0	0	1
+q8	en	en	g02-04-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	1
+q8	en	en	g02-04-en	2	441	D-777	"""441"""	4	format	0	0	1	1
+q8	en	en	g02-04-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	1
+q8	en	en	g02-04-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	1
+q8	en	uz	g02-04-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	NA
+q8	en	uz	g02-04-en	2	441	D-777	"""D-777"""	6	exact	1	1	0	NA
+q8	en	uz	g02-04-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	NA
+q8	en	uz	g02-04-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	NA
+q8	uz	en	g02-04-uz	1	610	C-768	"""Code for parcel 610 is B-704."""	15	format	0	0	0	NA
+q8	uz	en	g02-04-uz	2	441	D-777	"""Code for parcel 441 is D-777."""	15	format	0	1	0	NA
+q8	uz	en	g02-04-uz	3	774	A-484	"""Code for parcel 774 is A-484."""	15	format	0	1	0	NA
+q8	uz	en	g02-04-uz	4	583	B-704	"""Code for parcel 583 is B-704."""	15	format	0	1	0	NA
+q8	uz	uz	g02-04-uz	1	610	C-768	"""777"""	4	format	0	0	0	1
+q8	uz	uz	g02-04-uz	2	441	D-777	"""441 | D-777"""	10	format	0	1	0	1
+q8	uz	uz	g02-04-uz	3	774	A-484	"""774"""	4	format	0	0	1	1
+q8	uz	uz	g02-04-uz	4	583	B-704	"""583"""	4	format	0	0	1	1
+q8	en	en	g02-28-en	1	610	C-768	"""C-768"""	6	exact	1	1	0	1
+q8	en	en	g02-28-en	2	441	D-777	"""B-812"""	6	other_row	0	0	0	1
+q8	en	en	g02-28-en	3	774	A-484	"""A-484"""	6	exact	1	1	0	1
+q8	en	en	g02-28-en	4	583	B-704	"""B-704"""	6	exact	1	1	0	1
+q8	en	uz	g02-28-en	1	610	C-768	"""B-947"""	6	other_row	0	0	0	NA
+q8	en	uz	g02-28-en	2	441	D-777	"""D-747"""	6	other_row	0	0	0	NA
+q8	en	uz	g02-28-en	3	774	A-484	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g02-28-en	4	583	B-704	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	uz	en	g02-28-uz	1	610	C-768	"""Code for parcel 610 is C-768."""	15	format	0	1	0	NA
+q8	uz	en	g02-28-uz	2	441	D-777	"""Code for parcel 441 is D-777."""	15	format	0	1	0	NA
+q8	uz	en	g02-28-uz	3	774	A-484	"""Code for parcel 774 is C-511."""	15	format	0	0	0	NA
+q8	uz	en	g02-28-uz	4	583	B-704	"""Code for parcel 583 is B-704."""	15	format	0	1	0	NA
+q8	uz	uz	g02-28-uz	1	610	C-768	"""444 | D-747"""	10	format	0	0	0	1
+q8	uz	uz	g02-28-uz	2	441	D-777	"""444 | D-747"""	10	format	0	0	0	1
+q8	uz	uz	g02-28-uz	3	774	A-484	"""444 | D-747"""	10	format	0	0	0	1
+q8	uz	uz	g02-28-uz	4	583	B-704	"""444 | D-747"""	10	format	0	0	0	1
+q8	en	en	g03-04-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	1
+q8	en	en	g03-04-en	2	669	B-250	"""B-250"""	6	exact	1	1	0	1
+q8	en	en	g03-04-en	3	459	C-208	"""C-208"""	6	exact	1	1	0	1
+q8	en	en	g03-04-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	1
+q8	en	uz	g03-04-en	1	412	A-111	"""412"""	4	format	0	0	1	NA
+q8	en	uz	g03-04-en	2	669	B-250	"""B-250"""	6	exact	1	1	0	NA
+q8	en	uz	g03-04-en	3	459	C-208	"""C-208"""	6	exact	1	1	0	NA
+q8	en	uz	g03-04-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	NA
+q8	uz	en	g03-04-uz	1	412	A-111	"""Code for parcel 412 is A-111."""	15	format	0	1	0	NA
+q8	uz	en	g03-04-uz	2	669	B-250	"""Code for parcel 669 is B-250."""	15	format	0	1	0	NA
+q8	uz	en	g03-04-uz	3	459	C-208	"""Code for parcel 459 is B-250."""	15	format	0	0	0	NA
+q8	uz	en	g03-04-uz	4	289	D-147	"""Code for parcel 289 is D-147."""	15	format	0	1	0	NA
+q8	uz	uz	g03-04-uz	1	412	A-111	"""412 | A-111"""	10	format	0	1	0	1
+q8	uz	uz	g03-04-uz	2	669	B-250	"""412 | A-111"""	10	format	0	0	0	1
+q8	uz	uz	g03-04-uz	3	459	C-208	"""459 | C-208"""	10	format	0	1	0	1
+q8	uz	uz	g03-04-uz	4	289	D-147	"""412 | A-111"""	10	format	0	0	0	1
+q8	en	en	g03-28-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	1
+q8	en	en	g03-28-en	2	669	B-250	"""B-250"""	6	exact	1	1	0	1
+q8	en	en	g03-28-en	3	459	C-208	"""A-550"""	6	other_row	0	0	0	1
+q8	en	en	g03-28-en	4	289	D-147	"""D-147"""	6	exact	1	1	0	1
+q8	en	uz	g03-28-en	1	412	A-111	"""A-111"""	6	exact	1	1	0	NA
+q8	en	uz	g03-28-en	2	669	B-250	"""D-820"""	6	other_row	0	0	0	NA
+q8	en	uz	g03-28-en	3	459	C-208	"""A-111"""	6	other_row	0	0	0	NA
+q8	en	uz	g03-28-en	4	289	D-147	"""D-820"""	6	other_row	0	0	0	NA
+q8	uz	en	g03-28-uz	1	412	A-111	"""Code for parcel 412 is A-111."""	15	format	0	1	0	NA
+q8	uz	en	g03-28-uz	2	669	B-250	"""Code for parcel 669 is D-250."""	15	format	0	0	0	NA
+q8	uz	en	g03-28-uz	3	459	C-208	"""Code for parcel 459 is B-933."""	15	format	0	0	0	NA
+q8	uz	en	g03-28-uz	4	289	D-147	"""Code for parcel 289 is D-147."""	15	format	0	1	0	NA
+q8	uz	uz	g03-28-uz	1	412	A-111	"""412 | A-111"""	10	format	0	1	0	1
+q8	uz	uz	g03-28-uz	2	669	B-250	"""A-111"""	6	other_row	0	0	0	1
+q8	uz	uz	g03-28-uz	3	459	C-208	"""459 | B-933"""	10	format	0	0	0	1
+q8	uz	uz	g03-28-uz	4	289	D-147	"""412 | A-111"""	10	format	0	0	0	1
+q8	en	en	g04-04-en	1	284	B-573	"""B-573"""	6	exact	1	1	0	1
+q8	en	en	g04-04-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	1
+q8	en	en	g04-04-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	1
+q8	en	en	g04-04-en	4	971	A-986	"""971"""	4	format	0	0	1	1
+q8	en	uz	g04-04-en	1	284	B-573	"""561"""	4	format	0	0	0	NA
+q8	en	uz	g04-04-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	NA
+q8	en	uz	g04-04-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	NA
+q8	en	uz	g04-04-en	4	971	A-986	"""971"""	4	format	0	0	1	NA
+q8	uz	en	g04-04-uz	1	284	B-573	"""Code for parcel 284 is B-573."""	15	format	0	1	0	NA
+q8	uz	en	g04-04-uz	2	561	C-289	"""Code for parcel 561 is B-573."""	15	format	0	0	0	NA
+q8	uz	en	g04-04-uz	3	396	D-227	"""Code for parcel 396 is D-227."""	15	format	0	1	0	NA
+q8	uz	en	g04-04-uz	4	971	A-986	"""Code for parcel 971 is B-573."""	15	format	0	0	0	NA
+q8	uz	uz	g04-04-uz	1	284	B-573	"""284"""	4	format	0	0	1	1
+q8	uz	uz	g04-04-uz	2	561	C-289	"""971 | A-986"""	10	format	0	0	0	1
+q8	uz	uz	g04-04-uz	3	396	D-227	"""971 | A-986"""	10	format	0	0	0	1
+q8	uz	uz	g04-04-uz	4	971	A-986	"""971 | A-986"""	10	format	0	1	0	1
+q8	en	en	g04-28-en	1	284	B-573	"""B-573"""	6	exact	1	1	0	1
+q8	en	en	g04-28-en	2	561	C-289	"""C-289"""	6	exact	1	1	0	1
+q8	en	en	g04-28-en	3	396	D-227	"""D-227"""	6	exact	1	1	0	1
+q8	en	en	g04-28-en	4	971	A-986	"""D-355"""	6	other_row	0	0	0	1
+q8	en	uz	g04-28-en	1	284	B-573	"""C-755"""	6	other_row	0	0	0	NA
+q8	en	uz	g04-28-en	2	561	C-289	"""C-755"""	6	other_row	0	0	0	NA
+q8	en	uz	g04-28-en	3	396	D-227	"""C-755"""	6	other_row	0	0	0	NA
+q8	en	uz	g04-28-en	4	971	A-986	"""C-755"""	6	other_row	0	0	0	NA
+q8	uz	en	g04-28-uz	1	284	B-573	"""Code for parcel 284 is B-573."""	15	format	0	1	0	NA
+q8	uz	en	g04-28-uz	2	561	C-289	"""Code for parcel 561 is C-289."""	15	format	0	1	0	NA
+q8	uz	en	g04-28-uz	3	396	D-227	"""Code for parcel 396 is C-289."""	15	format	0	0	0	NA
+q8	uz	en	g04-28-uz	4	971	A-986	"""Code for parcel 971 is D-355."""	15	format	0	0	0	NA
+q8	uz	uz	g04-28-uz	1	284	B-573	"""304 | A-248"""	10	format	0	0	0	1
+q8	uz	uz	g04-28-uz	2	561	C-289	"""561"""	4	format	0	0	1	1
+q8	uz	uz	g04-28-uz	3	396	D-227	"""304 | A-248"""	10	format	0	0	0	1
+q8	uz	uz	g04-28-uz	4	971	A-986	"""955"""	4	format	0	0	0	1
+q8	en	en	g05-04-en	1	768	B-826	"""B-826"""	6	exact	1	1	0	1
+q8	en	en	g05-04-en	2	764	D-844	"""D-826"""	6	unknown_code	0	0	0	1
+q8	en	en	g05-04-en	3	840	C-272	"""C-272"""	6	exact	1	1	0	1
+q8	en	en	g05-04-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	1
+q8	en	uz	g05-04-en	1	768	B-826	"""B-826"""	6	exact	1	1	0	NA
+q8	en	uz	g05-04-en	2	764	D-844	"""B-826"""	6	other_row	0	0	0	NA
+q8	en	uz	g05-04-en	3	840	C-272	"""840"""	4	format	0	0	1	NA
+q8	en	uz	g05-04-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	NA
+q8	uz	en	g05-04-uz	1	768	B-826	"""Code for parcel 768 is B-826."""	15	format	0	1	0	NA
+q8	uz	en	g05-04-uz	2	764	D-844	"""Code for parcel 764 is D-844."""	15	format	0	1	0	NA
+q8	uz	en	g05-04-uz	3	840	C-272	"""Code for parcel 840 is C-272."""	15	format	0	1	0	NA
+q8	uz	en	g05-04-uz	4	912	A-482	"""Code for parcel 912 is A-482."""	15	format	0	1	0	NA
+q8	uz	uz	g05-04-uz	1	768	B-826	"""768"""	4	format	0	0	1	1
+q8	uz	uz	g05-04-uz	2	764	D-844	"""764"""	4	format	0	0	1	1
+q8	uz	uz	g05-04-uz	3	840	C-272	"""840 | C-272"""	10	format	0	1	0	1
+q8	uz	uz	g05-04-uz	4	912	A-482	"""912"""	4	format	0	0	1	1
+q8	en	en	g05-28-en	1	768	B-826	"""B-826"""	6	exact	1	1	0	1
+q8	en	en	g05-28-en	2	764	D-844	"""B-382"""	6	other_row	0	0	0	1
+q8	en	en	g05-28-en	3	840	C-272	"""C-272"""	6	exact	1	1	0	1
+q8	en	en	g05-28-en	4	912	A-482	"""A-482"""	6	exact	1	1	0	1
+q8	en	uz	g05-28-en	1	768	B-826	"""C-727"""	6	other_row	0	0	0	NA
+q8	en	uz	g05-28-en	2	764	D-844	"""C-727"""	6	other_row	0	0	0	NA
+q8	en	uz	g05-28-en	3	840	C-272	"""B-158"""	6	other_row	0	0	0	NA
+q8	en	uz	g05-28-en	4	912	A-482	"""C-727"""	6	other_row	0	0	0	NA
+q8	uz	en	g05-28-uz	1	768	B-826	"""Code for parcel 768 is A-436."""	15	format	0	0	0	NA
+q8	uz	en	g05-28-uz	2	764	D-844	"""Code for parcel 764 is A-630."""	15	format	0	0	0	NA
+q8	uz	en	g05-28-uz	3	840	C-272	"""Code for parcel 840 is C-272."""	15	format	0	1	0	NA
+q8	uz	en	g05-28-uz	4	912	A-482	"""Code for parcel 912 is A-482."""	15	format	0	1	0	NA
+q8	uz	uz	g05-28-uz	1	768	B-826	"""768"""	4	format	0	0	1	1
+q8	uz	uz	g05-28-uz	2	764	D-844	"""764"""	4	format	0	0	1	1
+q8	uz	uz	g05-28-uz	3	840	C-272	"""749 | D-254"""	10	format	0	0	0	1
+q8	uz	uz	g05-28-uz	4	912	A-482	"""912"""	4	format	0	0	1	1
+q8	en	en	g06-04-en	1	668	C-203	"""C-203"""	6	exact	1	1	0	1
+q8	en	en	g06-04-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	1
+q8	en	en	g06-04-en	3	156	B-948	"""B-948"""	6	exact	1	1	0	1
+q8	en	en	g06-04-en	4	969	D-364	"""D-364"""	6	exact	1	1	0	1
+q8	en	uz	g06-04-en	1	668	C-203	"""B-948"""	6	other_row	0	0	0	NA
+q8	en	uz	g06-04-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	NA
+q8	en	uz	g06-04-en	3	156	B-948	"""B-948"""	6	exact	1	1	0	NA
+q8	en	uz	g06-04-en	4	969	D-364	"""B-948"""	6	other_row	0	0	0	NA
+q8	uz	en	g06-04-uz	1	668	C-203	"""Code for parcel 668 is D-364."""	15	format	0	0	0	NA
+q8	uz	en	g06-04-uz	2	185	A-996	"""Code for parcel 185 is A-996."""	15	format	0	1	0	NA
+q8	uz	en	g06-04-uz	3	156	B-948	"""Code for parcel 156 is B-948."""	15	format	0	1	0	NA
+q8	uz	en	g06-04-uz	4	969	D-364	"""Code for parcel 969 is D-364."""	15	format	0	1	0	NA
+q8	uz	uz	g06-04-uz	1	668	C-203	"""668 | D-364"""	10	format	0	0	0	1
+q8	uz	uz	g06-04-uz	2	185	A-996	"""A-996"""	6	exact	1	1	0	1
+q8	uz	uz	g06-04-uz	3	156	B-948	"""185"""	4	format	0	0	0	1
+q8	uz	uz	g06-04-uz	4	969	D-364	"""A-996"""	6	other_row	0	0	0	1
+q8	en	en	g06-28-en	1	668	C-203	"""C-203"""	6	exact	1	1	0	1
+q8	en	en	g06-28-en	2	185	A-996	"""A-996"""	6	exact	1	1	0	1
+q8	en	en	g06-28-en	3	156	B-948	"""B-166"""	6	other_row	0	0	0	1
+q8	en	en	g06-28-en	4	969	D-364	"""D-364"""	6	exact	1	1	0	1
+q8	en	uz	g06-28-en	1	668	C-203	"""A-619"""	6	other_row	0	0	0	NA
+q8	en	uz	g06-28-en	2	185	A-996	"""D-838"""	6	other_row	0	0	0	NA
+q8	en	uz	g06-28-en	3	156	B-948	"""A-621"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g06-28-en	4	969	D-364	"""D-838"""	6	other_row	0	0	0	NA
+q8	uz	en	g06-28-uz	1	668	C-203	"""Code for parcel 668 is D-203."""	15	format	0	0	0	NA
+q8	uz	en	g06-28-uz	2	185	A-996	"""Code for parcel 185 is D-880."""	15	format	0	0	0	NA
+q8	uz	en	g06-28-uz	3	156	B-948	"""Code for parcel 156 is D-799."""	15	format	0	0	0	NA
+q8	uz	en	g06-28-uz	4	969	D-364	"""Code for parcel 969 is D-364."""	15	format	0	1	0	NA
+q8	uz	uz	g06-28-uz	1	668	C-203	"""969"""	4	format	0	0	0	1
+q8	uz	uz	g06-28-uz	2	185	A-996	"""178 | C-621"""	10	format	0	0	0	1
+q8	uz	uz	g06-28-uz	3	156	B-948	"""178 | C-621"""	10	format	0	0	0	1
+q8	uz	uz	g06-28-uz	4	969	D-364	"""969"""	4	format	0	0	1	1
+q8	en	en	g07-04-en	1	154	A-848	"""A-848"""	6	exact	1	1	0	1
+q8	en	en	g07-04-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	1
+q8	en	en	g07-04-en	3	789	D-546	"""D-546"""	6	exact	1	1	0	1
+q8	en	en	g07-04-en	4	551	C-557	"""C-557"""	6	exact	1	1	0	1
+q8	en	uz	g07-04-en	1	154	A-848	"""A-848"""	6	exact	1	1	0	NA
+q8	en	uz	g07-04-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	NA
+q8	en	uz	g07-04-en	3	789	D-546	"""B-656"""	6	other_row	0	0	0	NA
+q8	en	uz	g07-04-en	4	551	C-557	"""B-656"""	6	other_row	0	0	0	NA
+q8	uz	en	g07-04-uz	1	154	A-848	"""Code for parcel 154 is A-848."""	15	format	0	1	0	NA
+q8	uz	en	g07-04-uz	2	311	B-656	"""Code for parcel 311 is B-656."""	15	format	0	1	0	NA
+q8	uz	en	g07-04-uz	3	789	D-546	"""Code for parcel 789 is D-546."""	15	format	0	1	0	NA
+q8	uz	en	g07-04-uz	4	551	C-557	"""Code for parcel 551 is C-557."""	15	format	0	1	0	NA
+q8	uz	uz	g07-04-uz	1	154	A-848	"""A-848"""	6	exact	1	1	0	1
+q8	uz	uz	g07-04-uz	2	311	B-656	"""A-848"""	6	other_row	0	0	0	1
+q8	uz	uz	g07-04-uz	3	789	D-546	"""789 | D-546"""	10	format	0	1	0	1
+q8	uz	uz	g07-04-uz	4	551	C-557	"""551"""	4	format	0	0	1	1
+q8	en	en	g07-28-en	1	154	A-848	"""A-848"""	6	exact	1	1	0	1
+q8	en	en	g07-28-en	2	311	B-656	"""B-656"""	6	exact	1	1	0	1
+q8	en	en	g07-28-en	3	789	D-546	"""D-546"""	6	exact	1	1	0	1
+q8	en	en	g07-28-en	4	551	C-557	"""C-557"""	6	exact	1	1	0	1
+q8	en	uz	g07-28-en	1	154	A-848	"""C-620"""	6	other_row	0	0	0	NA
+q8	en	uz	g07-28-en	2	311	B-656	"""C-620"""	6	other_row	0	0	0	NA
+q8	en	uz	g07-28-en	3	789	D-546	"""C-620"""	6	other_row	0	0	0	NA
+q8	en	uz	g07-28-en	4	551	C-557	"""A-620"""	6	unknown_code	0	0	0	NA
+q8	uz	en	g07-28-uz	1	154	A-848	"""Code for parcel 154 is A-848."""	15	format	0	1	0	NA
+q8	uz	en	g07-28-uz	2	311	B-656	"""Code for parcel 311 is B-656."""	15	format	0	1	0	NA
+q8	uz	en	g07-28-uz	3	789	D-546	"""Code for parcel 789 is D-546."""	15	format	0	1	0	NA
+q8	uz	en	g07-28-uz	4	551	C-557	"""Code for parcel 551 is D-275."""	15	format	0	0	0	NA
+q8	uz	uz	g07-28-uz	1	154	A-848	"""256 | C-620"""	10	format	0	0	0	1
+q8	uz	uz	g07-28-uz	2	311	B-656	"""256 | C-620"""	10	format	0	0	0	1
+q8	uz	uz	g07-28-uz	3	789	D-546	"""256 | C-620"""	10	format	0	0	0	1
+q8	uz	uz	g07-28-uz	4	551	C-557	"""256 | C-620"""	10	format	0	0	0	1
+q8	en	en	g08-04-en	1	410	D-510	"""D-510"""	6	exact	1	1	0	1
+q8	en	en	g08-04-en	2	196	C-725	"""C-725"""	6	exact	1	1	0	1
+q8	en	en	g08-04-en	3	329	A-708	"""A-708"""	6	exact	1	1	0	1
+q8	en	en	g08-04-en	4	487	B-562	"""487"""	4	format	0	0	1	1
+q8	en	uz	g08-04-en	1	410	D-510	"""D-510"""	6	exact	1	1	0	NA
+q8	en	uz	g08-04-en	2	196	C-725	"""196"""	4	format	0	0	1	NA
+q8	en	uz	g08-04-en	3	329	A-708	"""329"""	4	format	0	0	1	NA
+q8	en	uz	g08-04-en	4	487	B-562	"""487"""	4	format	0	0	1	NA
+q8	uz	en	g08-04-uz	1	410	D-510	"""Code for parcel 410 is D-510."""	15	format	0	1	0	NA
+q8	uz	en	g08-04-uz	2	196	C-725	"""Code for parcel 196 is C-725."""	15	format	0	1	0	NA
+q8	uz	en	g08-04-uz	3	329	A-708	"""Code for parcel 329 is A-708."""	15	format	0	1	0	NA
+q8	uz	en	g08-04-uz	4	487	B-562	"""Code for parcel 487 is B-562."""	15	format	0	1	0	NA
+q8	uz	uz	g08-04-uz	1	410	D-510	"""487"""	4	format	0	0	0	1
+q8	uz	uz	g08-04-uz	2	196	C-725	"""196"""	4	format	0	0	1	1
+q8	uz	uz	g08-04-uz	3	329	A-708	"""329"""	4	format	0	0	1	1
+q8	uz	uz	g08-04-uz	4	487	B-562	"""487 | B-562"""	10	format	0	1	0	1
+q8	en	en	g08-28-en	1	410	D-510	"""A-911"""	6	other_row	0	0	0	1
+q8	en	en	g08-28-en	2	196	C-725	"""D-348"""	6	other_row	0	0	0	1
+q8	en	en	g08-28-en	3	329	A-708	"""B-129"""	6	other_row	0	0	0	1
+q8	en	en	g08-28-en	4	487	B-562	"""B-562"""	6	exact	1	1	0	1
+q8	en	uz	g08-28-en	1	410	D-510	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g08-28-en	2	196	C-725	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g08-28-en	3	329	A-708	"""A-123"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g08-28-en	4	487	B-562	"""B-596"""	6	other_row	0	0	0	NA
+q8	uz	en	g08-28-uz	1	410	D-510	"""Code for parcel 410 is D-510."""	15	format	0	1	0	NA
+q8	uz	en	g08-28-uz	2	196	C-725	"""Code for parcel 196 is D-527."""	15	format	0	0	0	NA
+q8	uz	en	g08-28-uz	3	329	A-708	"""Code for parcel 329 is D-539."""	15	format	0	0	0	NA
+q8	uz	en	g08-28-uz	4	487	B-562	"""Code for parcel 487 is B-471."""	15	format	0	0	0	NA
+q8	uz	uz	g08-28-uz	1	410	D-510	"""726 | B-596"""	10	format	0	0	0	1
+q8	uz	uz	g08-28-uz	2	196	C-725	"""726 | B-596"""	10	format	0	0	0	1
+q8	uz	uz	g08-28-uz	3	329	A-708	"""726 | B-596"""	10	format	0	0	0	1
+q8	uz	uz	g08-28-uz	4	487	B-562	"""726 | B-596"""	10	format	0	0	0	1
+q8	en	en	g09-04-en	1	908	D-568	"""D-568"""	6	exact	1	1	0	1
+q8	en	en	g09-04-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	1
+q8	en	en	g09-04-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	1
+q8	en	en	g09-04-en	4	253	A-157	"""A-157"""	6	exact	1	1	0	1
+q8	en	uz	g09-04-en	1	908	D-568	"""908"""	4	format	0	0	1	NA
+q8	en	uz	g09-04-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	NA
+q8	en	uz	g09-04-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	NA
+q8	en	uz	g09-04-en	4	253	A-157	"""908"""	4	format	0	0	0	NA
+q8	uz	en	g09-04-uz	1	908	D-568	"""Code for parcel 908 is D-568."""	15	format	0	1	0	NA
+q8	uz	en	g09-04-uz	2	590	C-655	"""Code for parcel 590 is C-655."""	15	format	0	1	0	NA
+q8	uz	en	g09-04-uz	3	957	B-873	"""Code for parcel 957 is B-873."""	15	format	0	1	0	NA
+q8	uz	en	g09-04-uz	4	253	A-157	"""Code for parcel 253 is A-157."""	15	format	0	1	0	NA
+q8	uz	uz	g09-04-uz	1	908	D-568	"""908"""	4	format	0	0	1	1
+q8	uz	uz	g09-04-uz	2	590	C-655	"""957"""	4	format	0	0	0	1
+q8	uz	uz	g09-04-uz	3	957	B-873	"""957"""	4	format	0	0	1	1
+q8	uz	uz	g09-04-uz	4	253	A-157	"""957"""	4	format	0	0	0	1
+q8	en	en	g09-28-en	1	908	D-568	"""9-568"""	6	format	0	0	0	1
+q8	en	en	g09-28-en	2	590	C-655	"""C-655"""	6	exact	1	1	0	1
+q8	en	en	g09-28-en	3	957	B-873	"""B-873"""	6	exact	1	1	0	1
+q8	en	en	g09-28-en	4	253	A-157	"""A-157"""	6	exact	1	1	0	1
+q8	en	uz	g09-28-en	1	908	D-568	"""A-568"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g09-28-en	2	590	C-655	"""A-568"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g09-28-en	3	957	B-873	"""A-568"""	6	unknown_code	0	0	0	NA
+q8	en	uz	g09-28-en	4	253	A-157	"""A-422"""	6	other_row	0	0	0	NA
+q8	uz	en	g09-28-uz	1	908	D-568	"""Code for parcel 908 is D-568."""	15	format	0	1	0	NA
+q8	uz	en	g09-28-uz	2	590	C-655	"""Code for parcel 590 is C-572."""	15	format	0	0	0	NA
+q8	uz	en	g09-28-uz	3	957	B-873	"""Code for parcel 957 is D-337."""	15	format	0	0	0	NA
+q8	uz	en	g09-28-uz	4	253	A-157	"""Code for parcel 253 is D-856."""	15	format	0	0	0	NA
+q8	uz	uz	g09-28-uz	1	908	D-568	"""908"""	4	format	0	0	1	1
+q8	uz	uz	g09-28-uz	2	590	C-655	"""986 | B-352"""	10	format	0	0	0	1
+q8	uz	uz	g09-28-uz	3	957	B-873	"""986 | B-352"""	10	format	0	0	0	1
+q8	uz	uz	g09-28-uz	4	253	A-157	"""986 | B-352"""	10	format	0	0	0	1
+q8	en	en	g10-04-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	1
+q8	en	en	g10-04-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	1
+q8	en	en	g10-04-en	3	720	D-769	"""D-769"""	6	exact	1	1	0	1
+q8	en	en	g10-04-en	4	331	C-587	"""331"""	4	format	0	0	1	1
+q8	en	uz	g10-04-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	NA
+q8	en	uz	g10-04-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	NA
+q8	en	uz	g10-04-en	3	720	D-769	"""A-463"""	6	other_row	0	0	0	NA
+q8	en	uz	g10-04-en	4	331	C-587	"""331"""	4	format	0	0	1	NA
+q8	uz	en	g10-04-uz	1	889	B-781	"""Code for parcel 889 is B-781."""	15	format	0	1	0	NA
+q8	uz	en	g10-04-uz	2	718	A-463	"""Code for parcel 718 is D-769."""	15	format	0	0	0	NA
+q8	uz	en	g10-04-uz	3	720	D-769	"""Code for parcel 720 is D-769."""	15	format	0	1	0	NA
+q8	uz	en	g10-04-uz	4	331	C-587	"""Code for parcel 331 is A-123."""	15	format	0	0	0	NA
+q8	uz	uz	g10-04-uz	1	889	B-781	"""331"""	4	format	0	0	0	1
+q8	uz	uz	g10-04-uz	2	718	A-463	"""718"""	4	format	0	0	1	1
+q8	uz	uz	g10-04-uz	3	720	D-769	"""720"""	4	format	0	0	1	1
+q8	uz	uz	g10-04-uz	4	331	C-587	"""331 | C-587"""	10	format	0	1	0	1
+q8	en	en	g10-28-en	1	889	B-781	"""B-781"""	6	exact	1	1	0	1
+q8	en	en	g10-28-en	2	718	A-463	"""A-463"""	6	exact	1	1	0	1
+q8	en	en	g10-28-en	3	720	D-769	"""D-769"""	6	exact	1	1	0	1
+q8	en	en	g10-28-en	4	331	C-587	"""C-587"""	6	exact	1	1	0	1
+q8	en	uz	g10-28-en	1	889	B-781	"""702"""	4	format	0	0	0	NA
+q8	en	uz	g10-28-en	2	718	A-463	"""702"""	4	format	0	0	0	NA
+q8	en	uz	g10-28-en	3	720	D-769	"""702"""	4	format	0	0	0	NA
+q8	en	uz	g10-28-en	4	331	C-587	"""C-587"""	6	exact	1	1	0	NA
+q8	uz	en	g10-28-uz	1	889	B-781	"""Code for parcel 889 is D-781."""	15	format	0	0	0	NA
+q8	uz	en	g10-28-uz	2	718	A-463	"""Code for parcel 718 is A-463."""	15	format	0	1	0	NA
+q8	uz	en	g10-28-uz	3	720	D-769	"""Code for parcel 720 is D-769."""	15	format	0	1	0	NA
+q8	uz	en	g10-28-uz	4	331	C-587	"""Code for parcel 331 is C-587."""	15	format	0	1	0	NA
+q8	uz	uz	g10-28-uz	1	889	B-781	"""712 | D-975"""	10	format	0	0	0	1
+q8	uz	uz	g10-28-uz	2	718	A-463	"""718 | A-463"""	10	format	0	1	0	1
+q8	uz	uz	g10-28-uz	3	720	D-769	"""720"""	4	format	0	0	1	1
+q8	uz	uz	g10-28-uz	4	331	C-587	"""712 | D-975"""	10	format	0	0	0	1
+q8	en	en	g11-04-en	1	276	A-808	"""A-808"""	6	exact	1	1	0	1
+q8	en	en	g11-04-en	2	272	D-319	"""D-319"""	6	exact	1	1	0	1
+q8	en	en	g11-04-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	1
+q8	en	en	g11-04-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	1
+q8	en	uz	g11-04-en	1	276	A-808	"""271"""	4	format	0	0	0	NA
+q8	en	uz	g11-04-en	2	272	D-319	"""271"""	4	format	0	0	0	NA
+q8	en	uz	g11-04-en	3	271	C-866	"""271"""	4	format	0	0	1	NA
+q8	en	uz	g11-04-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	NA
+q8	uz	en	g11-04-uz	1	276	A-808	"""Code for parcel 276 is D-319."""	15	format	0	0	0	NA
+q8	uz	en	g11-04-uz	2	272	D-319	"""Code for parcel 272 is D-319."""	15	format	0	1	0	NA
+q8	uz	en	g11-04-uz	3	271	C-866	"""Code for parcel 271 is C-866."""	15	format	0	1	0	NA
+q8	uz	en	g11-04-uz	4	948	B-146	"""Code for parcel 948 is B-146."""	15	format	0	1	0	NA
+q8	uz	uz	g11-04-uz	1	276	A-808	"""276"""	4	format	0	0	1	1
+q8	uz	uz	g11-04-uz	2	272	D-319	"""272 | D-319"""	10	format	0	1	0	1
+q8	uz	uz	g11-04-uz	3	271	C-866	"""271"""	4	format	0	0	1	1
+q8	uz	uz	g11-04-uz	4	948	B-146	"""271"""	4	format	0	0	0	1
+q8	en	en	g11-28-en	1	276	A-808	"""A-808"""	6	exact	1	1	0	1
+q8	en	en	g11-28-en	2	272	D-319	"""272"""	4	format	0	0	1	1
+q8	en	en	g11-28-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	1
+q8	en	en	g11-28-en	4	948	B-146	"""B-146"""	6	exact	1	1	0	1
+q8	en	uz	g11-28-en	1	276	A-808	"""C-866"""	6	other_row	0	0	0	NA
+q8	en	uz	g11-28-en	2	272	D-319	"""C-866"""	6	other_row	0	0	0	NA
+q8	en	uz	g11-28-en	3	271	C-866	"""C-866"""	6	exact	1	1	0	NA
+q8	en	uz	g11-28-en	4	948	B-146	"""C-866"""	6	other_row	0	0	0	NA
+q8	uz	en	g11-28-uz	1	276	A-808	"""Code for parcel 276 is D-319."""	15	format	0	0	0	NA
+q8	uz	en	g11-28-uz	2	272	D-319	"""Code for parcel 272 is D-319."""	15	format	0	1	0	NA
+q8	uz	en	g11-28-uz	3	271	C-866	"""Code for parcel 271 is A-123."""	15	format	0	0	0	NA
+q8	uz	en	g11-28-uz	4	948	B-146	"""Code for parcel 948 is D-513."""	15	format	0	0	0	NA
+q8	uz	uz	g11-28-uz	1	276	A-808	"""276"""	4	format	0	0	1	1
+q8	uz	uz	g11-28-uz	2	272	D-319	"""272 | D-319"""	10	format	0	1	0	1
+q8	uz	uz	g11-28-uz	3	271	C-866	"""271"""	4	format	0	0	1	1
+q8	uz	uz	g11-28-uz	4	948	B-146	"""271 | C-866"""	10	format	0	0	0	1
+q8	en	en	g12-04-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	1
+q8	en	en	g12-04-en	2	640	B-394	"""640"""	4	format	0	0	1	1
+q8	en	en	g12-04-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	1
+q8	en	en	g12-04-en	4	203	D-771	"""D-771"""	6	exact	1	1	0	1
+q8	en	uz	g12-04-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	NA
+q8	en	uz	g12-04-en	2	640	B-394	"""640"""	4	format	0	0	1	NA
+q8	en	uz	g12-04-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	NA
+q8	en	uz	g12-04-en	4	203	D-771	"""203"""	4	format	0	0	1	NA
+q8	uz	en	g12-04-uz	1	836	C-793	"""Code for parcel 836 is C-793."""	15	format	0	1	0	NA
+q8	uz	en	g12-04-uz	2	640	B-394	"""Code for parcel 640 is B-394."""	15	format	0	1	0	NA
+q8	uz	en	g12-04-uz	3	498	A-905	"""Code for parcel 498 is C-793."""	15	format	0	0	0	NA
+q8	uz	en	g12-04-uz	4	203	D-771	"""Code for parcel 203 is C-793."""	15	format	0	0	0	NA
+q8	uz	uz	g12-04-uz	1	836	C-793	"""640 | B-394"""	10	format	0	0	0	1
+q8	uz	uz	g12-04-uz	2	640	B-394	"""640 | B-394"""	10	format	0	1	0	1
+q8	uz	uz	g12-04-uz	3	498	A-905	"""640"""	4	format	0	0	0	1
+q8	uz	uz	g12-04-uz	4	203	D-771	"""640 | B-394"""	10	format	0	0	0	1
+q8	en	en	g12-28-en	1	836	C-793	"""C-793"""	6	exact	1	1	0	1
+q8	en	en	g12-28-en	2	640	B-394	"""B-394"""	6	exact	1	1	0	1
+q8	en	en	g12-28-en	3	498	A-905	"""A-905"""	6	exact	1	1	0	1
+q8	en	en	g12-28-en	4	203	D-771	"""D-771"""	6	exact	1	1	0	1
+q8	en	uz	g12-28-en	1	836	C-793	"""B-394"""	6	other_row	0	0	0	NA
+q8	en	uz	g12-28-en	2	640	B-394	"""B-394"""	6	exact	1	1	0	NA
+q8	en	uz	g12-28-en	3	498	A-905	"""B-394"""	6	other_row	0	0	0	NA
+q8	en	uz	g12-28-en	4	203	D-771	"""B-394"""	6	other_row	0	0	0	NA
+q8	uz	en	g12-28-uz	1	836	C-793	"""Code for parcel 836 is C-793."""	15	format	0	1	0	NA
+q8	uz	en	g12-28-uz	2	640	B-394	"""Code for parcel 640 is B-394."""	15	format	0	1	0	NA
+q8	uz	en	g12-28-uz	3	498	A-905	"""Code for parcel 498 is C-291."""	15	format	0	0	0	NA
+q8	uz	en	g12-28-uz	4	203	D-771	"""Code for parcel 203 is D-480."""	15	format	0	0	0	NA
+q8	uz	uz	g12-28-uz	1	836	C-793	"""182"""	4	format	0	0	0	1
+q8	uz	uz	g12-28-uz	2	640	B-394	"""182"""	4	format	0	0	0	1
+q8	uz	uz	g12-28-uz	3	498	A-905	"""182 | A-696"""	10	format	0	0	0	1
+q8	uz	uz	g12-28-uz	4	203	D-771	"""182"""	4	format	0	0	0	1

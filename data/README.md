@@ -2,7 +2,7 @@
 
 This is a synthetic diagnostic workload. There are no customer records, external texts or real shipments. The [generator](../prefixlab/design.py) samples 112 distinct three-digit identifiers without replacement using seed 7142. There are four underlying lists, with 28 records each. Six views of each list give 24 manifests and 96 different model inputs. Only 16 distinct parcels are queried.
 
-## Construction
+## First-token study
 
 Each list has four blocks of seven rows. The middle row of each block is a target. For each size, retain the middle 1, 3 or 7 rows per block. Within a list each bin appears equally often, and across lists each target position has each label once. The labels follow a rotation, so a method that knows the design could exploit it. The workload tests implementations on fixed inputs. It should not serve as a training set or an unseen reasoning test.
 
@@ -18,6 +18,20 @@ The English and Uzbek templates use the same record order, labels and query IDs.
 | [reversed/](reversed/) | One second pass per model | Same schema as the initial pair, with Q8 measured before Q4. The order of questions within a list stays the same. |
 
 Each main session stores `id`, zero-based `trial`, `method` and four ordered `values`. Each value holds elapsed nanoseconds (`ns`), the four pre-softmax scores (`logits`, ordered A–D) and the full-vocabulary argmax token ID (`top`). The complete vocabulary vector and generated text are not stored. Token digests cover compact JSON of `[prefix_ids, [tail_1_ids, …, tail_4_ids]]`. See [the input builder](../prefixlab/measure.py) for exact encoding.
+
+## Generated answers
+
+The [second study](../GENERATION.md) uses a separate synthetic collection with 336 parcel IDs disjoint from the first panel. The 48 target codes recur across sizes, templates, formats and paths. There is no train/test split. This is a controlled inference workload.
+
+| Path | Unit | Contents |
+| --- | --- | --- |
+| [receipts.jsonl](receipts.jsonl) | 48 list views | `id`, `list` (1–12), `lang`, `rows`, ordered `records` with `parcel` and `code`, plus four `queries`. Generated with `python -m prefixlab.receipts`. |
+| [q4-generation.json](q4-generation.json), [q8-generation.json](q8-generation.json) | 192 sessions per model | Inputs, token dictionary, end-of-generation IDs, runtime, hashes, eight-step limit and four generated sequences per session. |
+| [q4-crossed.json](q4-crossed.json), [q8-crossed.json](q8-crossed.json) | 96 template pairs per model | Reference trace digest, output token dictionary and 24-step whole-prompt sessions. `system` selects the prefix view and `query` selects the tail view. The underlying table is shared. |
+
+A `values` entry stores `ready_ns` at the end of prefill, selected token `ids` and corresponding cumulative `elapsed_ns` timestamps. The last selected ID may be a stop. `pieces` maps decimal token IDs to hexadecimal bytes. Join bytes before UTF-8 decoding and remove the final stop token for scoring. The [validator](../prefixlab/generation.py) reconstructs the exact prompt bytes, checks timing and termination, then compares tokenized inputs across formats.
+
+The answer tables store `output_json` as a JSON string in a quoted TSV field. Parse with Python’s `csv.DictReader` using a tab delimiter and apply `json.loads` to that column. `limit` takes precedence over other labels. Among stopped answers, `exact` means byte-for-byte target text, `other_row` is a different listed code, `unknown_code` matches the pattern but is absent from the list, and `format` covers all other text. A stop counts toward the budget. For mixed-language combinations, `NA` in the replay columns means that the original run has no equivalent template pair.
 
 ## Use and rights
 

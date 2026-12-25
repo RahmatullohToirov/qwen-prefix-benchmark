@@ -2,6 +2,8 @@
 
 [Overview](README.md) · [Data dictionary](data/README.md) · [Tables](results/) · [Interactive explorer](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/)
 
+The following protocol covers the original prefill measurements. See the [generation study](GENERATION.md) for matched token counts, the fourth path and per-token timing. To reproduce all result files, run the [combined offline checks](README.md#reproduce-the-tables).
+
 ## Research question
 
 Many questions refer to the same document. Storing its attention keys and values can avoid repeated computation, but it can also change how a backend groups the input tokens. If an answer changes, how much of the discrepancy can we reproduce without reusing anything?
@@ -100,4 +102,4 @@ Open `fresh/docs/index.html` to inspect local measurements. The method note read
 
 ## Limits and next tests
 
-The 96 inputs reuse 16 target parcels. The four session depths are nested and the two languages have different token counts. Report counts and descriptive timing differences. Inferring a language gap, a model ranking or universal speedups would require a different design. Both files are quantized, so the experiment cannot measure deviation from full precision. Extend with a full-precision reference, matched token budgets, randomized target orders, a second CPU family and multi-token decoding. A serving study would also need memory pressure, prefix lookup costs, varying hit rates and concurrent users.
+The 96 inputs reuse 16 target parcels. The four session depths are nested and the two languages have different token counts. Report counts and descriptive timing differences. Inferring a language gap, a model ranking or universal speedups would require a different design. Both files are quantized, so the experiment cannot measure deviation from full precision. The [generation study](GENERATION.md) adds matched token budgets, shuffled target order and multi-token decoding. A full-precision reference and another CPU family remain open checks. A serving study would also need memory pressure, prefix lookup costs, varying hit rates and concurrent users.

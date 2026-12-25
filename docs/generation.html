@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix Lab · Parcel code lookup</title>
+<meta name="description" content="Follow a Qwen parcel-code lookup from prefill to the last token. Compare cache strategies, inspect greedy outputs and switch between English and Uzbek templates.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="generation.css">
+<script defer src="generation-data.js"></script>
+<script defer src="crossed-data.js"></script>
+<script defer src="generation.js"></script>
+</head>
+<body>
+<header>
+  <a class="identity" href="index.html"><img width="36" height="36" src="mark.svg" alt="">Prefix Lab</a>
+  <nav><a href="index.html">← Prefill</a><a href="#trace">Outputs</a><a href="#templates">Languages</a></nav>
+  <a class="repo" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark">GitHub ↗</a>
+</header>
+<main>
+  <noscript><a href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/tree/main/results">Read the results tables without JavaScript.</a></noscript>
+  <section id="comparison">
+    <div class="overline"><i></i>Generation study <span>/</span> Qwen2.5 · 0.5B Instruct</div>
+    <h1>Beyond the <em>first token.</em></h1>
+    <p class="lead">How much faster is a repeated lookup once the model has to write the entire parcel code?</p>
+    <div class="bench">
+      <div class="toolbar">
+        <label>Weight format<select id="format"><option value="q4">Q4_K_M</option><option value="q8" selected>Q8_0</option></select></label>
+        <label>Language<select id="language"><option value="en">English</option><option value="uz">Uzbek</option></select></label>
+        <label>List size<select id="size"><option value="4">4 rows</option><option value="28" selected>28 rows</option></select></label>
+        <div id="budget" class="budget"></div>
+      </div>
+      <div id="chart" aria-live="polite"></div>
+      <div class="chartkey"><span>Prefill</span><span>Through last token</span><span>12 lists · 4 questions per list</span></div>
+    </div>
+    <p class="explain">Bars show median time across four-question sessions. Speedup compares each list with its whole-prompt time including decoding. Exact answers must match the code and stop within eight steps. A faster answer can still be wrong.</p>
+    <p id="policy" aria-live="polite"></p>
+    <details><summary>What changes between the four paths?</summary>
+      <div class="guide">
+        <p><b>Whole</b> evaluates the list and question together every time.</p>
+        <p><b>Split</b> evaluates the two parts separately every time.</p>
+        <p><b>Split first</b> starts with split, then reuses the list for the next three questions.</p>
+        <p><b>Whole first</b> starts with whole, then reuses only the list. The old question and generation are discarded.</p>
+      </div>
+      <p class="explain">Every bar starts from an empty logical context. Paired ratios are computed before taking medians. The dark portion marks median prefill, the full length marks median total time. Loading, tokenization and rendering text are outside the timer.</p>
+      <button id="download">Download this comparison ↓</button>
+    </details>
+  </section>
+  <section id="trace">
+    <div class="overline">02 / Output audit</div>
+    <h2>What did it <em>write?</em></h2>
+    <div class="find">
+      <label>List<select id="list"></select></label>
+      <label>Question<select id="query"></select></label>
+      <button id="next-error">Next error</button>
+      <button id="next-difference">Next disagreement →</button>
+    </div>
+    <div class="focus"><span id="ask"></span><span id="expected"></span></div>
+    <p class="explain" id="context"></p>
+    <div id="outputs" aria-live="polite"></div>
+    <div class="strip">
+      <div class="find"><label>Inspect token IDs<select id="path"></select></label><span id="completion"></span></div>
+      <div id="tokens"></div>
+      <p class="explain">Each time is cumulative from the start of this request. The stop token counts toward the eight-step limit and is excluded from the answer.</p>
+    </div>
+    <details><summary>Read the full prompt</summary><pre id="input"></pre></details>
+  </section>
+  <section id="templates">
+    <div class="overline">03 / Follow-up</div>
+    <h2>Swap the <em>wording.</em></h2>
+    <p class="lead">Keep the same table. Change the instruction, the question or both. These whole-prompt runs allow up to 24 steps.</p>
+    <p id="cross-context" class="budget"></p>
+    <div class="find"><label>Scoring<select id="scoring"><option value="exact24">Exact answer</option><option value="contains_code">Contains the code</option></select></label>
+    <p class="explain" id="score-note"></p></div>
+    <div id="cross" aria-live="polite"></div>
+    <p class="explain">Each tile shows the selected example and a count across all 96 inputs for that template pair and weight format. The same 48 targets appear at two list lengths. This tests four specific phrasings. Word order and the details in the instructions also differ.</p>
+    <a class="more" href="https://github.com/RahmatullohToirov/qwen-prefix-benchmark/blob/main/GENERATION.md">Protocol and limitations ↗</a>
+  </section>
+</main>
+<footer><span>Prefix Lab &nbsp; / &nbsp; English × Uzbek</span><a href="index.html">First-token experiment ↗</a></footer>
+</body>
+</html>

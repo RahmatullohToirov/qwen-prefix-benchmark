@@ -6,7 +6,17 @@
 
 Qwen2.5-0.5B-Instruct modelining Q4_K_M va Q8_0 variantlariga joʻnatmalar roʻyxati va toʻrtta savol berildi. Har bir joʻnatma A, B, C yoki D qutilaridan birida. Oʻzbekcha va inglizcha matnlarda joʻnatma raqamlari, qutilar va satrlar tartibi bir xil.
 
-## Nega uchta usul kerak?
+## Model toʻliq kodni yozsa, natija qanday oʻzgaradi?
+
+[Yangi tajribada](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) 12 ta yangi roʻyxat, 336 ta joʻnatma va 192 ta soʻrov ishlatildi. Oʻzbekcha va inglizcha matnlardagi tokenlar soni tenglashtirildi. Model bu safar `D-844` kabi toʻliq kodni yozishi kerak.
+
+Toʻrtinchi usulda birinchi soʻrov yaxlit holda qayta ishlanadi. Keyingi uchta savol uchun faqat roʻyxatga tegishli kesh saqlanadi. Barcha javob tokenlari bir xil chiqqan 91 ta taqqoslashdan 87 tasida bu usul birinchi soʻrovni ikkiga boʻlib hisoblashdan tezroq boʻldi.
+
+Matnni ikkiga ajratish 384 ta javobdan 15 tasini oʻzgartirdi. Shulardan faqat uchtasida farq birinchi tokendayoq sezildi. [764-joʻnatma misolida](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html#q8/g05-04-en/2/split/exact24/trace) Q8 avval `D-826`, soʻng toʻgʻri `D-844` kodini yozgan.
+
+Koʻrsatma oʻzbekcha, savol inglizcha boʻlganda Q4 javoblarining 56 tasida kerakli kod uchradi. Lekin 96 ta javobning hech birida faqat kodning oʻzi yozilmadi. [Baholash mezonini almashtiring](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html#q4/g05-04-uz/2/whole/contains_code/templates) yoki [tajriba tafsilotlarini oʻqing](GENERATION.md).
+
+## Birinchi tokenni tekshirish uchun nega uchta usul kerak?
 
 1. **Butun matn.** Har safar roʻyxat va savol birgalikda qayta ishlanadi.
 2. **Ikki qism.** Model avval roʻyxatni, keyin savolni oʻqiydi. Har bir savolda ikkala qism ham boshidan hisoblanadi.
@@ -43,6 +53,8 @@ Natijalarni tekshirish uchun Python 3.11 yoki 3.13 yetarli. Modelni yuklab olish
 python3 -m unittest discover -s tests
 python3 -m prefixlab.report
 python3 -m prefixlab.checks
+python3 -m prefixlab.generation
+python3 -m prefixlab.templates
 diff -ru results reproduced/results
 ```
 
@@ -50,6 +62,6 @@ diff -ru results reproduced/results
 
 ## Cheklovlar
 
-Oʻlchovlar bitta Apple M5 kompyuterida protsessorning toʻrtta hisoblash oqimida olingan. Sinovda toʻrtta sunʼiy roʻyxat va 16 ta asosiy joʻnatma bor. 96 ta savol bir-biridan mustaqil emas. Oʻzbekcha matnlarda tokenlar koʻproq. Faqat birinchi token ballari tayyor boʻlguncha oʻtgan vaqt oʻlchandi. Ushbu tajriba asosida modelning til bilish darajasi yoki barcha qurilmalardagi tezligi haqida umumiy xulosa chiqarib boʻlmaydi.
+Oʻlchovlar bitta Apple M5 kompyuterida protsessorning toʻrtta hisoblash oqimida olingan. Birinchi sinovda toʻrtta sunʼiy roʻyxat va 16 ta asosiy joʻnatma bor. 96 ta savol bir-biridan mustaqil emas. Oʻzbekcha matnlarda tokenlar koʻproq. Birinchi tajribada vaqt birinchi token ballari tayyor boʻlguncha, yangi tajribada esa javob tugaguncha yoki tokenlar chegarasiga yetguncha oʻlchandi. Ushbu tajriba asosida modelning til bilish darajasi yoki barcha qurilmalardagi tezligi haqida umumiy xulosa chiqarib boʻlmaydi.
 
 [Hissa qoʻshish](CONTRIBUTING.md) · [Iqtibos](CITATION.cff) · [MIT litsenziyasi](LICENSE)
