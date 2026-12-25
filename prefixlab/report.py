@@ -110,7 +110,9 @@ def load(folder):
     if (folder / "manifests.jsonl").read_bytes() != corpus():
         raise ValueError("Manifests differ from the deterministic design")
     raw = {
-        n: json.loads((folder / f"{n}.json").read_text(), object_pairs_hook=unique)
+        n: json.loads(
+            (folder / f"{n}.json").read_text(encoding="utf-8"), object_pairs_hook=unique
+        )
         for n in WEIGHTS
     }
     runs = {n: validate(v, n) for n, v in raw.items()}
@@ -339,11 +341,14 @@ def build(folder, output, site):
     write_table(output / "decisions.tsv", audit)
     write_table(output / "cache.tsv", list(cache_table(runs)))
     (output / "metrics.json").write_text(
-        json.dumps(stats, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(stats, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     site.write_text(
         "const lab = " + compact(web_payload(raw, runs, speed, stats)) + ";\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 

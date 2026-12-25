@@ -16,7 +16,7 @@ Qwen2.5-0.5B-Instruct modelining Q4_K_M va Q8_0 variantlariga joʻnatmalar roʻy
 | Linux x64 | 79/96 | 288/288 |
 | Linux Arm64 | 17/96 | 288/288 |
 
-Birinchi ustunda yaxlit va ikki qismga boʻlingan dastlabki soʻrov taqqoslanadi. Ikkinchi ustunda ikkala usulda ham matn bir joydan ajratiladi, soʻng keshdagi natija boshidan hisoblash bilan solishtiriladi.
+Ikkinchi ustunda birinchi soʻrovni yaxlit va ikki qismga boʻlib hisoblash natijalari taqqoslanadi. Uchinchi ustunda ikkala usulda ham matn bir joydan ajratiladi, soʻng keshdagi natija boshidan hisoblash bilan solishtiriladi.
 
 Bir xil format, matn va usulda Linux bilan Apple oʻrtasidagi 3 072 ta taqqoslashning 259 tasida javob tokenlari farq qildi. Shulardan 175 tasida birinchi token bir xil edi. [459-joʻnatma misoli](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q4/en/28/whole/whole/x64/1/answers) · [Tajriba usuli va cheklovlar](REPLICATION.md)
 
@@ -67,6 +67,8 @@ Natijalarni tekshirish uchun Python 3.11 yoki 3.13 yetarli. Modelni yuklab olish
 python3 -m unittest discover -s tests
 python3 -m prefixlab.verify
 ```
+
+`prefixlab.verify` buyrugʻi avval [16 ta manba faylini](data/SHA256SUMS.txt) tekshiradi. Keyin ikkita maʼlumotlar toʻplami, 23 ta natija fayli va interaktiv sahifalar uchun beshta faylni qayta yaratadi. Windows tizimida `python3` oʻrniga `py -3.13` ishlating.
 
 `docs/index.html` faylini brauzerda ochib savollar, model olgan matn va harflarning ballarini koʻrish mumkin. Oʻz kompyuteringizda yangi oʻlchovlar olish uchun [yoʻriqnomaga](METHODS.md#run-inference) qarang.
 

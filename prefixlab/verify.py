@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,6 +16,30 @@ PAGES = (
     "crossed-data.js",
     "platforms-data.js",
 )
+
+
+def verify_sources(data):
+    """Check every archived input, including fields omitted from derived tables."""
+    manifest = (data / "SHA256SUMS.txt").read_text(encoding="ascii")
+    recorded = {}
+    for line in manifest.splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+        if not match or match[2] in recorded:
+            raise ValueError("Invalid or duplicate raw data checksum entry")
+        recorded[match[2]] = match[1]
+    # Discover files locally. Never open a path supplied by the checksum file.
+    actual = {
+        p.relative_to(data).as_posix(): p
+        for p in data.rglob("*")
+        if p.is_file() and p.suffix in (".json", ".jsonl")
+    }
+    if not recorded or actual.keys() != recorded.keys():
+        differences = sorted(actual.keys() ^ recorded.keys())
+        raise ValueError("Raw data inventory differs: " + ", ".join(differences))
+    for key, path in actual.items():
+        if design.digest(path.read_bytes()) != recorded[key]:
+            raise ValueError(f"Raw data checksum mismatch: {key}")
+    return len(recorded)
 
 
 def rebuild(destination):
@@ -45,7 +70,8 @@ def verify(destination, reference=ROOT, tables_only=False):
     if not tables_only:
         paths.extend(Path("docs") / name for name in PAGES)
     failures = []
-    for key in paths:
+    for item in paths:
+        key = item.as_posix()
         saved = reference / key
         actual = destination / key
         if not saved.is_file():
@@ -78,6 +104,7 @@ def main():
     )
     args = parser.parse_args()
     try:
+        source_count = verify_sources(DATA)
         with TemporaryDirectory(prefix="prefix-lab-") as tmp:
             destination = Path(tmp)
             if args.keep is not None:
@@ -85,13 +112,14 @@ def main():
                 destination.mkdir(parents=True, exist_ok=False)
             rebuild(destination)
             counts = verify(destination, tables_only=args.tables_only)
+            counts["source_files"] = source_count
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.exit(1, f"Verification failed: {error}\n")
     if args.json:
         print(json.dumps(counts))
     else:
         print(
-            f"Byte-for-byte match: {counts['datasets']} datasets, {counts['tables']} result files, {counts['explorer_files']} explorer files."
+            f"Verified {source_count} raw files. Byte-for-byte match: {counts['datasets']} datasets, {counts['tables']} result files, {counts['explorer_files']} explorer files."
         )
 
 

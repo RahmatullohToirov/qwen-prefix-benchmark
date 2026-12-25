@@ -94,7 +94,8 @@ def build(folder, output, site):
     for model in WEIGHTS:
         source = (folder / f"{model}-generation.json").read_bytes()
         raw = json.loads(
-            (folder / f"{model}-crossed.json").read_text(), object_pairs_hook=unique
+            (folder / f"{model}-crossed.json").read_text(encoding="utf-8"),
+            object_pairs_hook=unique,
         )
         rows.extend(inspect(raw, model, source, base[model], runs[model]))
     rows.sort(key=lambda r: (r["model"], r["view"], r["question"], r["index"]))
@@ -116,6 +117,7 @@ def build(folder, output, site):
     site.write_text(
         "const crossed = " + compact(dict(summary=cells, examples=examples)) + ";\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 

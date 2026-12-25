@@ -127,7 +127,8 @@ def load(folder):
         raise ValueError("Receipt data differ from generator")
     raw = {
         name: json.loads(
-            (folder / f"{name}-generation.json").read_text(), object_pairs_hook=unique
+            (folder / f"{name}-generation.json").read_text(encoding="utf-8"),
+            object_pairs_hook=unique,
         )
         for name in WEIGHTS
     }
@@ -318,6 +319,7 @@ def build(folder, output, site):
     site.write_text(
         "const generation = " + compact(payload(raw, runs, summary, policies)) + ";\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 

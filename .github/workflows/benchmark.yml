@@ -10,11 +10,15 @@ permissions:
 
 jobs:
   replay:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 6
     strategy:
       matrix:
+        os: [ubuntu-24.04]
         python: ["3.11", "3.13"]
+        include:
+          - os: windows-2025
+            python: "3.13"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -24,8 +28,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Test protocol, measurements and scoring
         run: python -m unittest discover -s tests -v
-      - name: Verify offline reproduction
-        run: python -m prefixlab.verify
+      - name: Verify offline reproduction without site packages
+        run: python -S -m prefixlab.verify
       - name: Check code style
         if: matrix.python == '3.11'
         run: |

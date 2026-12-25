@@ -71,5 +71,5 @@ if __name__ == "__main__":
         args.model, weights(args.model, args.models, False), args.baseline.read_bytes()
     )
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    with args.output.open("x", encoding="utf-8") as f:
+    with args.output.open("x", encoding="utf-8", newline="\n") as f:
         f.write(compact(result) + "\n")

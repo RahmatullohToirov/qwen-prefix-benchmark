@@ -38,7 +38,9 @@ class FollowUpTests(unittest.TestCase):
         rows = []
         for name in WEIGHTS:
             source = (DATA / f"{name}-generation.json").read_bytes()
-            raw = json.loads((DATA / f"{name}-crossed.json").read_text())
+            raw = json.loads(
+                (DATA / f"{name}-crossed.json").read_text(encoding="utf-8")
+            )
             rows.extend(inspect(raw, name, source, self.base[name], self.runs[name]))
             for invalid in (
                 raw | {"baseline": "invalid"},

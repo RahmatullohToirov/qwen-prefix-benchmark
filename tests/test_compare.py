@@ -55,7 +55,9 @@ class PlatformTests(unittest.TestCase):
     def test_mismatched_artifacts_are_rejected(self):
         original, _ = load(DATA)
         source = (DATA / "q4-generation.json").read_bytes()
-        package = json.loads((DATA / "linux/ubuntu-24.04-q4.json").read_text())
+        package = json.loads(
+            (DATA / "linux/ubuntu-24.04-q4.json").read_text(encoding="utf-8")
+        )
         for field in ("machine", "prefix", "sha256", "baseline", "packages", "piece"):
             p = deepcopy(package)
             t = p["trace"]
@@ -84,7 +86,7 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(first_difference([1, 2, 3], [1, 2]), 3)
 
     def test_repeated_apple_results_unchanged(self):
-        with (ROOT / "results/generation.tsv").open() as f:
+        with (ROOT / "results/generation.tsv").open(encoding="utf-8") as f:
             original = {
                 (r["model"], r["language"], int(r["rows"])): r
                 for r in csv.DictReader(f, delimiter="\t")

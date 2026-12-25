@@ -112,4 +112,6 @@ def schedule():
 
 
 if __name__ == "__main__":
-    print(corpus().decode(), end="")
+    import sys
+
+    sys.stdout.buffer.write(corpus())

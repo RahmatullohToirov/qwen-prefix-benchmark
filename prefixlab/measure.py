@@ -4,11 +4,11 @@ import argparse
 import hashlib
 import json
 import platform
-import resource
 import sys
 from contextlib import closing
 from importlib.metadata import version
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 from urllib.request import urlopen
 
@@ -43,18 +43,18 @@ def weights(name, folder, download):
     path = folder / filename
     if not path.exists() and download:
         folder.mkdir(parents=True, exist_ok=True)
-        temp = path.with_suffix(".part")
-        with (
-            urlopen(
-                f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{filename}",
-                timeout=180,
-            ) as src,
-            temp.open("xb") as f,
-        ):
-            while chunk := src.read(1024 * 1024):
-                f.write(chunk)
-        check(temp, expected)
-        temp.rename(path)
+        # Keep a partial download isolated and on the destination filesystem.
+        # A failed read or digest check must not block the next invocation.
+        url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{filename}"
+        with TemporaryDirectory(dir=folder, prefix=".download-") as staging:
+            temp = Path(staging) / filename
+            with urlopen(url, timeout=180) as src, temp.open("xb") as f:
+                while chunk := src.read(1024 * 1024):
+                    f.write(chunk)
+            check(temp, expected)
+            if not path.exists():
+                temp.replace(path)
+                return path
     check(path, expected)
     return path
 
@@ -107,6 +107,8 @@ def measure(llm, ids, head, tails, method):
 
 
 def run(name, path):
+    # Only the live prefill study records Unix peak process memory.
+    import resource
     from llama_cpp import Llama
 
     if version("llama-cpp-python") != "0.3.16":
@@ -192,5 +194,5 @@ if __name__ == "__main__":
     path = weights(args.model, args.models, args.download)
     raw = run(args.model, path)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as out:
+    with args.output.open("x", encoding="utf-8", newline="\n") as out:
         out.write(json.dumps(raw, allow_nan=False, separators=(",", ":")) + "\n")

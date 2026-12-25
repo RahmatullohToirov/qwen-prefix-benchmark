@@ -34,10 +34,12 @@ def check(page, url, width):
     assert "reversed" in at("#repeat").inner_text()
     with page.expect_download() as info:
         at("#export").click()
-    with info.value.path().open() as f:
+    with info.value.path().open(encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == 12
-    expected = json.loads((ROOT / "data/q8.json").read_text())["results"]
+    expected = json.loads((ROOT / "data/q8.json").read_text(encoding="utf-8"))[
+        "results"
+    ]
     times = {(r["id"], r["trial"], r["method"]): r["values"][0]["ns"] for r in expected}
     for r in rows:
         assert (
@@ -106,9 +108,9 @@ def generation_check(page):
     at("#comparison summary").click()
     with page.expect_download() as info:
         at("#download").click()
-    with info.value.path().open() as f:
+    with info.value.path().open(encoding="utf-8") as f:
         selected = list(csv.DictReader(f))
-    with (ROOT / "results/generation.tsv").open() as f:
+    with (ROOT / "results/generation.tsv").open(encoding="utf-8") as f:
         table = list(csv.DictReader(f, delimiter="\t"))
     assert selected == [
         r for r in table if (r["model"], r["language"], r["rows"]) == ("q8", "uz", "4")
@@ -171,9 +173,9 @@ def platforms_check(page):
     assert "EPYC" in at("#hardware").inner_text()
     with page.expect_download() as info:
         at("#export").click()
-    with info.value.path().open() as f:
+    with info.value.path().open(encoding="utf-8") as f:
         selected = list(csv.DictReader(f))
-    with (ROOT / "results/platform-sessions.tsv").open() as f:
+    with (ROOT / "results/platform-sessions.tsv").open(encoding="utf-8") as f:
         table = list(csv.DictReader(f, delimiter="\t"))
     wanted = [
         r
@@ -188,7 +190,7 @@ def platforms_check(page):
     at("#jump").click()
     assert at("#output-model").input_value() == "q8"
     assert at("#cache div").count() == 3
-    with (ROOT / "results/platform-tokens.tsv").open() as f:
+    with (ROOT / "results/platform-tokens.tsv").open(encoding="utf-8") as f:
         summaries = list(csv.DictReader(f, delimiter="\t"))
     for s in summaries:
         at("#host").select_option(s["platform"])

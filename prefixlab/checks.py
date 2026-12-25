@@ -35,7 +35,8 @@ from .report import (
 
 def read_boundaries(folder, name, base):
     data = json.loads(
-        (folder / f"{name}-boundary.json").read_text(), object_pairs_hook=unique
+        (folder / f"{name}-boundary.json").read_text(encoding="utf-8"),
+        object_pairs_hook=unique,
     )
     if data["model"] != name or data["baseline"] != digest(
         (folder / f"{name}.json").read_bytes()
@@ -128,7 +129,8 @@ def verify_repeat(folder, raw):
     repeat = {}
     for name in WEIGHTS:
         extra = json.loads(
-            (folder / "reversed" / f"{name}.json").read_text(), object_pairs_hook=unique
+            (folder / "reversed" / f"{name}.json").read_text(encoding="utf-8"),
+            object_pairs_hook=unique,
         )
         for k in ("tokens", "letter_ids", "file_bytes"):
             if extra[k] != raw[name][k]:
@@ -239,6 +241,7 @@ def build(folder, output, site):
         + compact(dict(cuts=mapping, replication=replication))
         + ";\n",
         encoding="utf-8",
+        newline="\n",
     )
 
 

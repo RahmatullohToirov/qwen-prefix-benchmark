@@ -51,7 +51,9 @@ def load_runs(data, folder):
         for name in WEIGHTS:
             path = folder / f"{runner}-{name}.json"
             source = (data / f"{name}-generation.json").read_bytes()
-            package = json.loads(path.read_text(), object_pairs_hook=unique)
+            package = json.loads(
+                path.read_text(encoding="utf-8"), object_pairs_hook=unique
+            )
             panel[name] = check_trace(package, name, machine, raw[name], source)
             info = package["provenance"]
             records.append(
@@ -224,7 +226,7 @@ def drift_table(rows):
 def inspect_single(path, data=DATA):
     """Report one Linux artifact without requiring a second machine or format."""
     raw, baseline = load(data)
-    package = json.loads(path.read_text(), object_pairs_hook=unique)
+    package = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
     name = package["trace"]["model"]
     if name not in WEIGHTS:
         raise ValueError("Unsupported model")
@@ -287,7 +289,7 @@ def build(data, folder, output, site):
         if table:
             write_table(path, table)
         else:
-            path.write_text("\t".join(rows[0]) + "\n", encoding="utf-8")
+            path.write_text("\t".join(rows[0]) + "\n", encoding="utf-8", newline="\n")
     site.parent.mkdir(exist_ok=True, parents=True)
     payload = dict(
         hosts=hosts,
@@ -298,7 +300,9 @@ def build(data, folder, output, site):
         changed=changed,
         phases=phases,
     )
-    site.write_text("const platforms = " + compact(payload) + ";\n", encoding="utf-8")
+    site.write_text(
+        "const platforms = " + compact(payload) + ";\n", encoding="utf-8", newline="\n"
+    )
 
 
 if __name__ == "__main__":

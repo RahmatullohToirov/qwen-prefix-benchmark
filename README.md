@@ -2,15 +2,15 @@
 
 **When does a shared prompt save time, and can it change a model’s answer?**
 
-[Hardware comparison](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html) · [First token](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/) · [Generated answers](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) · [Oʻzbekcha](README.uz.md) · [Protocol](METHODS.md) · [Data](data/) · [Download the release](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/tag/v0.3.0)
+[Hardware comparison](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html) · [First token](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/) · [Generated answers](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) · [Oʻzbekcha](README.uz.md) · [Protocol](METHODS.md) · [Data](data/) · [Download the release](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/tag/v0.3.1)
 
 Four questions refer to the same parcel list. A small language model can read the list every time or keep the attention keys and values from the first read. Prefix Lab measures both paths on CPU with two quantizations of [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF), using matched English and Uzbek questions.
 
-**Reuse saved time in all 288 four-question comparisons.** The best way to start the cache depended on the environment. Reading the first prompt in one call beat splitting it on 91 of 96 pairs on Apple M5, 79 of 96 on Linux x64 and 17 of 96 on Linux Arm64. [Inspect the paired measurements](REPLICATION.md#results).
+**Reading the first prompt whole and reusing the list was faster than rereading it in all 288 four-question comparisons.** When both methods reused the list, the faster way to process the first request varied. A single call beat two calls in 91 of 96 pairs on Apple M5, 79 of 96 on Linux x64 and 17 of 96 on Linux Arm64. [Inspect the paired measurements](REPLICATION.md#results).
 
 [![Q8 timing comparison on Apple M5, Linux x64 and Linux Arm64 showing the reversal on Arm64](docs/platforms-preview.png)](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q8/en/28/split_first/whole/arm/1/speed)
 
-## Three controlled experiments
+## Three studies
 
 | Question | What changes | Evidence |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Four questions refer to the same parcel list. A small language model can read th
 
 Simply processing the list and question in separate calls changed 7 of 96 Q4 choices and 3 of 96 Q8 choices. Once the split was held fixed, all **432 cache hits in the initial run** matched fresh recomputation exactly on the four candidate scores and the top vocabulary token ID. [Inspect the comparisons](results/cache.tsv).
 
-With generated answers, the same control held on all [864 cache hits](results/platform-cache.tsv) across the three environments. But comparing Linux and Apple with the same prompt, format and method revealed 259 different token sequences in 3,072 comparisons. In 175 cases the first difference appeared after token one. [See where parcel 459 diverges](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q4/en/28/whole/whole/x64/1/answers).
+For generated answers, [all 864 cache hits](results/platform-cache.tsv) reproduced the selected token IDs of fresh split evaluation on the same machine. Across machines, 259 of 3,072 Linux-to-Apple comparisons had different token sequences. In 175 cases the first difference appeared after token one. [See where parcel 459 diverges](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q4/en/28/whole/whole/x64/1/answers).
 
 ## What changes when the model writes an answer?
 
@@ -94,14 +94,14 @@ python3 -m prefixlab.verify
 python3 -m unittest discover -s tests
 ```
 
-The verifier regenerates the two synthetic collections, all result files and all five browser data files in a temporary folder. It compares their bytes with the published copies. To inspect the rebuild, run `python3 -m prefixlab.verify --keep fresh/replay` with a new output path.
+The verifier checks [16 source files](data/SHA256SUMS.txt), then rebuilds both datasets, 23 result files and five explorer files in a temporary directory. It compares each file byte for byte. An [independent test](tests/test_findings.py) also recounts the headline results directly from the raw traces. On Windows, replace `python3` with `py -3.13` for offline replay. To inspect the rebuild, run `python3 -m prefixlab.verify --keep fresh/replay` with a new output path.
 
-Open [docs/index.html](docs/index.html) locally in a browser, or unpack the [offline explorer](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/download/v0.3.0/prefix-lab-offline.zip) and open `index.html`. Change the format, list size, language and question count, export paired timings as CSV, then inspect the exact prompts and logits.
+Open [docs/index.html](docs/index.html) locally in a browser, or unpack the [offline explorer](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/download/v0.3.1/prefix-lab-offline.zip) and open `index.html`. Change the format, list size, language and question count, export paired timings as CSV, then inspect the exact prompts and logits.
 
 To compare a Linux machine with the original measurements, [run one format](REPLICATION.md#collect-one-trace-on-linux). For the first-token study, follow [Run inference](METHODS.md#run-inference). The runner verifies both weight files, preserves the full input token sequence, checks the context limit and saves new traces separately.
 
 ## Scope
 
-The first-token study uses four synthetic lists with 16 targets and different token counts across languages. The generation study uses another 12 lists with 48 targets, matched token counts and a bounded output length. Both studies reuse targets across sizes and languages. Neither file is a full-precision reference. These measurements cannot establish a general model ranking, language proficiency or production throughput. The hosted Linux jobs use separate virtual machines per format. Compare paths within a job. Repeated trials on dedicated Linux hardware and independently reviewed bilingual prompt variants would help test how well these results generalize.
+The first-token study uses four synthetic lists with 16 targets and different token counts across languages. The generation study uses another 12 lists with 48 targets, matched token counts and a bounded output length. Both studies reuse targets across sizes and languages. Both Qwen files are quantized, so there is no full-precision reference. These measurements cannot establish a general model ranking, language proficiency or production throughput. The hosted Linux jobs use separate virtual machines per format. Compare paths within a job. Repeated trials on dedicated Linux hardware and independently reviewed bilingual prompt variants would help test how well these results generalize.
 
 [Contribute a replication](CONTRIBUTING.md) · [Cite this release](CITATION.cff) · [MIT license](LICENSE). Included DM Sans and IBM Plex Mono files retain their [font licenses](docs/fonts/). Qwen weights remain upstream.

@@ -2,6 +2,20 @@
 
 This is a synthetic diagnostic workload. There are no customer records, external texts or real shipments. The [generator](../prefixlab/design.py) samples 112 distinct three-digit identifiers without replacement using seed 7142. There are four underlying lists, with 28 records each. Six views of each list give 24 manifests and 96 different model inputs. Only 16 distinct parcels are queried.
 
+## Counting the observations
+
+The archive holds 9,600 measured requests. A request is one model input with one execution path, including any output tokens for that request. The total includes repeated runs of the same prompts. It excludes warm-up calls.
+
+| Study | Calculation | Requests |
+| --- | --- | ---: |
+| Initial and reversed prefill | 96 prompts × 2 formats × 3 paths × 3 trials × 2 passes | 3,456 |
+| Boundary and order follow-up | 96 prompts × 2 formats × 4 conditions | 768 |
+| Apple generation | 192 prompts × 2 formats × 4 paths | 1,536 |
+| Crossed language templates | 48 targets × 2 lengths × 4 template pairs × 2 formats | 768 |
+| Linux replication | 192 prompts × 2 formats × 4 paths × 2 environments | 3,072 |
+
+[SHA256SUMS.txt](SHA256SUMS.txt) records every archived JSON and JSONL input, including timing fields that are omitted from summary tables. From the repository root, run `python3 -m prefixlab.verify` to check the files against the manifest and reproduce the results. Use `--tables-only` with the data-only archive. New measurements belong in a separate directory, such as `fresh/`.
+
 ## First-token study
 
 Each list has four blocks of seven rows. The middle row of each block is a target. For each size, retain the middle 1, 3 or 7 rows per block. Within a list each bin appears equally often, and across lists each target position has each label once. The labels follow a rotation, so a method that knows the design could exploit it. The workload tests implementations on fixed inputs. It should not serve as a training set or an unseen reasoning test.

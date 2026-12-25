@@ -138,7 +138,9 @@ class ResultTests(unittest.TestCase):
         self.assertTrue(all(r["questions"] == 96 for r in sensitivity_table(rows)))
 
     def test_bad_boundary_input(self):
-        data = json.loads((DATA / "q4-boundary.json").read_text())["runs"]
+        data = json.loads((DATA / "q4-boundary.json").read_text(encoding="utf-8"))[
+            "runs"
+        ]
         for bad in (data[:-1], data + [data[0]]):
             with self.assertRaises(ValueError):
                 decode_boundaries(bad, self.raw["q4"])

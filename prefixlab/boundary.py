@@ -79,5 +79,5 @@ if __name__ == "__main__":
     finally:
         llm.close()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with args.output.open("x", encoding="utf-8") as f:
+    with args.output.open("x", encoding="utf-8", newline="\n") as f:
         f.write(compact(result) + "\n")

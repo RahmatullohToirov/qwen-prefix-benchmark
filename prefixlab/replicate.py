@@ -17,7 +17,7 @@ from .report import unique
 def cpu_info():
     # Restrict provenance to benchmark-relevant fields. No hostnames or serials.
     info = {}
-    for line in Path("/proc/cpuinfo").read_text().splitlines():
+    for line in Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines():
         key, _, value = line.partition(":")
         if key.strip() in {
             "model name",
@@ -69,5 +69,5 @@ if __name__ == "__main__":
         parser.error("Choose a fresh output file")
     result = collect(args.model, args.models, args.download)
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    with args.output.open("x", encoding="utf-8") as f:
+    with args.output.open("x", encoding="utf-8", newline="\n") as f:
         f.write(compact(result) + "\n")
