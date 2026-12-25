@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the version you used and identify your hardware when reporting new measurements."
-title: "Prefix Lab: Quantization and shared-prefix inference in English and Uzbek"
+title: "Prefix Lab — LLM Inference Optimization"
 type: software
 authors:
   - family-names: Toirov
@@ -10,6 +10,11 @@ date-released: '2026-12-25'
 license: MIT
 repository-code: "https://github.com/RahmatullohToirov/qwen-prefix-benchmark"
 url: "https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/"
+abstract: >-
+  Prefix Lab measures shared-prefix caching with two quantizations of
+  Qwen2.5 on English and Uzbek prompts. It compares time to the first token,
+  complete answer latency and output changes on Apple silicon and two Linux
+  CPU architectures.
 keywords:
   - quantization
   - inference

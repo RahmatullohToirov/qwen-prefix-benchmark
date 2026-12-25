@@ -1,12 +1,12 @@
-# Prefix Lab
+# Prefix Lab — LLM Inference Optimization
 
 **When does a shared prompt save time, and can it change a model’s answer?**
 
 [Hardware comparison](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html) · [First token](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/) · [Generated answers](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/generation.html) · [Oʻzbekcha](README.uz.md) · [Protocol](METHODS.md) · [Data](data/) · [Download the release](https://github.com/RahmatullohToirov/qwen-prefix-benchmark/releases/tag/v0.3.1)
 
-Four questions refer to the same parcel list. A small language model can read the list every time or keep the attention keys and values from the first read. Prefix Lab measures both paths on CPU with two quantizations of [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF), using matched English and Uzbek questions.
+Four questions refer to the same parcel list. The model can process the list every time or save its attention keys and values in a **KV cache** and reuse them. Prefix Lab times both paths on CPU and checks whether the model still gives the same answer. The experiments use two quantizations of [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF), with matched English and Uzbek questions.
 
-**Reading the first prompt whole and reusing the list was faster than rereading it in all 288 four-question comparisons.** When both methods reused the list, the faster way to process the first request varied. A single call beat two calls in 91 of 96 pairs on Apple M5, 79 of 96 on Linux x64 and 17 of 96 on Linux Arm64. [Inspect the paired measurements](REPLICATION.md#results).
+**In all 288 four-question comparisons, reading the first prompt in full and caching the list took less time than rereading the list for every question.** Which caching method worked best depended on the CPU. When both methods kept the list, they differed in whether the first request took one model call or two. A single call beat two calls in 91 of 96 pairs on Apple M5, 79 of 96 on Linux x64 and 17 of 96 on Linux Arm64. [Inspect the paired measurements](REPLICATION.md#results).
 
 [![Q8 timing comparison on Apple M5, Linux x64 and Linux Arm64 showing the reversal on Arm64](docs/platforms-preview.png)](https://rahmatullohtoirov.github.io/qwen-prefix-benchmark/platforms.html#q8/en/28/split_first/whole/arm/1/speed)
 

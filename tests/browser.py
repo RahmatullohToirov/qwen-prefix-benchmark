@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def check(page, url, width):
     page.set_viewport_size({"width": width, "height": 960})
     page.goto(url)
+    assert "Prefix Lab — LLM Inference Optimization" in page.title()
     page.evaluate("document.fonts.ready")
     page.set_default_timeout(5000)
     at = page.locator
