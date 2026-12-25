@@ -1,0 +1,61 @@
+name: Linux replication
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-replication
+  cancel-in-progress: false
+
+jobs:
+  generation:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        model: [q4, q8]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    env:
+      CMAKE_ARGS: "-DGGML_NATIVE=ON -DGGML_OPENMP=ON -DGGML_CUDA=OFF"
+      CMAKE_BUILD_PARALLEL_LEVEL: "4"
+      OMP_NUM_THREADS: "4"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.11"
+      - name: Build CPU runtime
+        run: |
+          nproc
+          lscpu
+          python -m pip install --no-binary=llama-cpp-python -r requirements-inference.txt
+      - name: Fetch and verify pinned GGUF
+        env:
+          MODEL: ${{ matrix.model }}
+        run: |
+          python - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+          from prefixlab.design import MODEL, REVISION, WEIGHTS
+          from prefixlab.measure import check
+          name, expected = WEIGHTS[os.environ["MODEL"]]
+          folder = Path(".models")
+          folder.mkdir(exist_ok=True)
+          url = f"https://huggingface.co/{MODEL}/resolve/{REVISION}/{name}?download=true"
+          subprocess.run(["curl","-fsSL","--retry","3","--max-time","240","-o",str(folder/name),url],check=True)
+          check(folder/name,expected)
+          PY
+      - name: Collect generation traces
+        run: python -u -m prefixlab.replicate ${{ matrix.model }} --output traces/${{ matrix.runner }}-${{ matrix.model }}.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: traces-${{ matrix.runner }}-${{ matrix.model }}
+          path: traces/*.json
+          if-no-files-found: error
+          retention-days: 7
